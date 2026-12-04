@@ -1,0 +1,1351 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "/home/pbustos/robocomp/components/webots-shadow/protos/Shadow.proto"
+EXTERNPROTO "/home/pbustos/robocomp/components/webots-shadow/protos/Door.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
+EXTERNPROTO "protos/Chair.proto"
+EXTERNPROTO "protos/Desk.proto"
+EXTERNPROTO "protos/Bed.proto"
+EXTERNPROTO "protos/Toilet.proto"
+
+WorldInfo {
+  basicTimeStep 8
+  contactProperties [
+    ContactProperties {
+      material1 "InteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation -0.785398 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+    ContactProperties {
+      material1 "DriveWheelMat"
+      coulombFriction [
+        1.2
+      ]
+      bounce 0
+      bounceVelocity 0
+      softCFM 0.0005
+    }
+    ContactProperties {
+      material1 "CasterMat"
+      coulombFriction [
+        0.9
+      ]
+      bounce 0
+      bounceVelocity 0
+      softCFM 0.002
+    }
+    ContactProperties {
+      material1 "ExteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation 0.785398 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.5962546376801849 0.5844470982518718 0.5503653299308001 2.15215711477193
+  position -1.9 6.4 17.9
+  follow "shadow"
+  followType "None"
+}
+TexturedBackground {
+}
+Group {
+  children [
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.1125 0.825 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.1125 2.275 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -5.5375 0.825 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -5.5375 2.275 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.9625 0.825 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.9625 2.275 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -2.3875 0.825 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -2.3875 2.275 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.2833 3.8 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.2833 5.4 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -6.05 3.8 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -6.05 5.4 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.8167 3.8 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.8167 5.4 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.225 7.0667 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.225 8.4 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.225 9.7333 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -5.875 7.0667 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -5.875 8.4 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -5.875 9.7333 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.525 7.0667 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.525 8.4 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.525 9.7333 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.175 7.0667 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.175 8.4 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.175 9.7333 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.35 3.95 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.35 5.45 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -2.05 3.95 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -2.05 5.45 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -0.75 3.95 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -0.75 5.45 2.9
+      radius 18
+    }
+  ]
+}
+TexturedBackgroundLight {
+}
+Group {
+  children [
+    Solid {
+      translation -4.75 1.55 3
+      rotation 1 0 0 3.14159
+      children [
+        Shape {
+          appearance PBRAppearance {
+            roughness 1
+            metalness 0
+          }
+          geometry Plane {
+            size 6.5 3.1
+          }
+        }
+      ]
+      name "Ceiling0"
+      locked TRUE
+    }
+    Solid {
+      translation -6.05 4.7 3
+      rotation 1 0 0 3.14159
+      children [
+        Shape {
+          appearance PBRAppearance {
+            roughness 1
+            metalness 0
+          }
+          geometry Plane {
+            size 3.9 3.2
+          }
+        }
+      ]
+      name "Ceiling1"
+      locked TRUE
+    }
+    Solid {
+      translation -5.2 8.4 3
+      rotation 1 0 0 3.14159
+      children [
+        Shape {
+          appearance PBRAppearance {
+            roughness 1
+            metalness 0
+          }
+          geometry Plane {
+            size 5.6 4.2
+          }
+        }
+      ]
+      name "Ceiling2"
+      locked TRUE
+    }
+    Solid {
+      translation -2.05 4.7 3
+      rotation 1 0 0 3.14159
+      children [
+        Shape {
+          appearance PBRAppearance {
+            roughness 1
+            metalness 0
+          }
+          geometry Plane {
+            size 4.1 3.2
+          }
+        }
+      ]
+      name "Ceiling3"
+      locked TRUE
+    }
+  ]
+}
+Solid {
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/laminate_floor/laminate_floor_03_diff_2k.jpg"
+          ]
+        }
+        roughnessMap ImageTexture {
+          url [
+            "textures/laminate_floor/laminate_floor_03_rough_2k.jpg"
+          ]
+        }
+        normalMap ImageTexture {
+          url [
+            "textures/laminate_floor/laminate_floor_03_nor_dx_2k.jpg"
+          ]
+        }
+        occlusionMap ImageTexture {
+          url [
+            "textures/laminate_floor/laminate_floor_03_ao_2k.jpg"
+          ]
+        }
+        name "LaminateFloor"
+      }
+      geometry Mesh {
+        url [
+          "meshes/floor_heldout.dae"
+        ]
+      }
+    }
+  ]
+  name "Floor"
+  boundingObject Mesh {
+    url [
+      "meshes/floor_heldout.dae"
+    ]
+  }
+  locked TRUE
+}
+Solid {
+  translation -4.3 6.7 -0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.34 0.35 0.33
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 80 80
+      }
+    }
+  ]
+  name "Ground"
+  boundingObject Plane {
+    size 80 80
+  }
+  locked TRUE
+}
+Wall {
+  translation -4.75 0 0
+  name "wall_1"
+  size 6.7 0.2 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -8 5.25 0
+  name "wall_2"
+  size 0.2 10.7 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -1.5 1.55 0
+  name "wall_3"
+  size 0.2 3.3 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -2.05 3.1 0
+  name "wall_4"
+  size 4.3 0.2 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -4.1 3.5 0
+  name "wall_5"
+  size 0.2 1 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -4.1 5.7 0
+  name "wall_6"
+  size 0.2 1.4 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -4.1 4.5 2.1
+  name "lintel_DOOR_2"
+  size 0.2 1.2 0.9
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -7.5 6.3 0
+  name "wall_7"
+  size 1.2 0.2 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -4.85 6.3 0
+  name "wall_8"
+  size 2.1 0.2 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -1.35 6.3 0
+  name "wall_9"
+  size 2.9 0.2 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -6.4 6.3 2.1
+  name "lintel_DOOR_0"
+  size 1.2 0.2 0.9
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -3.3 6.3 2.1
+  name "lintel_DOOR_1"
+  size 1.2 0.2 0.9
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation 0 4.7 0
+  name "wall_10"
+  size 0.2 3.4 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -5.2 10.5 0
+  name "wall_11"
+  size 5.8 0.2 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -2.4 8.4 0
+  name "wall_12"
+  size 0.2 4.4 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+DEF DOOR_0 Door {
+  translation -6.4 6.3 0
+  rotation 0 0 1 1.5708
+  name "Door(0)"
+  size 0.1 1 2.1
+  position -1.5708
+  frameHeight 2.1
+  doorAppearance PBRAppearance {
+    baseColor 0.532 0.747 0.481
+    roughness 0.8
+    metalness 0
+  }
+}
+DEF DOOR_1 Door {
+  translation -3.3 6.3 0
+  rotation 0 0 1 -1.5708
+  name "Door(1)"
+  size 0.1 1 2.1
+  position -1.5708
+  frameHeight 2.1
+  doorAppearance PBRAppearance {
+    baseColor 0.532 0.747 0.481
+    roughness 0.8
+    metalness 0
+  }
+}
+DEF DOOR_2 Door {
+  translation -4.1 4.5 0
+  rotation 0 0 1 0
+  name "Door(2)"
+  size 0.1 1 2.1
+  position -1.5708
+  frameHeight 2.1
+  doorAppearance PBRAppearance {
+    baseColor 0.532 0.747 0.481
+    roughness 0.8
+    metalness 0
+  }
+}
+DEF CHAIR_0 Chair {
+  translation -6.6 3.7696 0
+  rotation 0 0 1 1.5708
+  scale 1.15 1.15 1.15
+  name "chair(0)"
+}
+DEF CHAIR_1 Chair {
+  translation -5.95 3.7696 0
+  rotation 0 0 1 1.5708
+  scale 1.15 1.15 1.15
+  name "chair(1)"
+}
+DEF CHAIR_2 Chair {
+  translation -2.3913 2.433 0
+  rotation 0 0 1 -1.1
+  scale 1.12 1.12 1.12
+  name "chair(2)"
+}
+DEF CHAIR_3 Chair {
+  translation -6.566 7.9942 0
+  rotation 0 0 1 3.49159
+  scale 1 1 1
+  name "chair(3)"
+}
+DEF CHAIR_4 Chair {
+  translation -4.7062 7.6137 0
+  rotation 0 0 1 2
+  scale 0.88 0.88 0.88
+  name "chair(4)"
+}
+DEF CHAIR_5 Chair {
+  translation -1.4902 4.932 0
+  rotation 0 0 1 -1.07
+  scale 1.2 1.2 1.2
+  name "chair(5)"
+}
+DEF TABLE_0 Solid {
+  translation -6.1 4.4 0
+  rotation 0 0 1 0
+  children [
+    Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/dining_table/dining_table_diff_2k.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/dining_table/dining_table_rough_2k.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/dining_table/dining_table_nor_gl_2k.jpg"
+              ]
+            }
+            occlusionMap ImageTexture {
+              url [
+                "textures/dining_table/dining_table_ao_2k.jpg"
+              ]
+            }
+            metalness 0
+          }
+          geometry Mesh {
+            url [
+              "meshes/dining_table.obj"
+            ]
+          }
+        }
+  ]
+  name "Table1"
+  boundingObject Mesh {
+    url [
+      "meshes/dining_table.obj"
+    ]
+  }
+}
+DEF TABLE_1 Solid {
+  translation -3.2 1.5 0
+  rotation 0 0 1 0
+  children [
+    Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/wooden_table_02/wooden_table_02_diff_2k.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/wooden_table_02/wooden_table_02_rough_2k.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/wooden_table_02/wooden_table_02_nor_gl_2k.jpg"
+              ]
+            }
+            occlusionMap ImageTexture {
+              url [
+                "textures/wooden_table_02/wooden_table_02_ao_2k.jpg"
+              ]
+            }
+            metalness 0
+          }
+          geometry Mesh {
+            url [
+              "meshes/wooden_table_02_150.obj"
+            ]
+          }
+        }
+  ]
+  name "WoodenTable(1)"
+  boundingObject Mesh {
+    url [
+      "meshes/wooden_table_02_150.obj"
+    ]
+  }
+}
+DEF TABLE_2 Desk {
+  translation -7.45 8 0
+  rotation 0 0 1 0
+  scale 1.2 1.2 1.2
+  name "desk"
+}
+DEF TABLE_3 Solid {
+  translation -1.7 3.95 0
+  rotation 0 0 1 0
+  children [
+    Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/wooden_table_02/wooden_table_02_diff_2k.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/wooden_table_02/wooden_table_02_rough_2k.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/wooden_table_02/wooden_table_02_nor_gl_2k.jpg"
+              ]
+            }
+            occlusionMap ImageTexture {
+              url [
+                "textures/wooden_table_02/wooden_table_02_ao_2k.jpg"
+              ]
+            }
+            metalness 0
+          }
+          geometry Mesh {
+            url [
+              "meshes/wooden_table_02.obj"
+            ]
+          }
+        }
+  ]
+  name "Table1(1)"
+  boundingObject Mesh {
+    url [
+      "meshes/wooden_table_02.obj"
+    ]
+  }
+}
+DEF FRIDGE_0 Solid {
+  translation -7.45 0.7599 0
+  rotation 0 0 1 -1.5708
+  children [
+    Transform {
+          scale 1.15 1.2 0.9
+          children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_Emissive.jpg"
+              ]
+            }
+          }
+          geometry Mesh {
+            url [
+              "meshes/fridge.dae"
+            ]
+          }
+        }
+          ]
+        }
+  ]
+  name "Fridge"
+  boundingObject Pose {
+    translation 0.30989 0 0.89495
+    children [
+      Box {
+        size 0.61979 0.81507 1.7899
+      }
+    ]
+  }
+}
+DEF HOOD_0 Solid {
+  translation -6.2 0.41 1.6
+  rotation 0 0 1 1.5708
+  children [
+    Transform {
+      scale 1.2 0.75 1.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.75 0.76 0.78
+            roughness 0.35
+            metalness 0.85
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [
+                -0.25 -0.648 0
+                0.25 -0.648 0
+                0.25 0.648 0
+                -0.25 0.648 0
+                -0.09 -0.302 0.3
+                0.09 -0.302 0.3
+                0.09 0.302 0.3
+                -0.09 0.302 0.3
+              ]
+            }
+            coordIndex [
+              0, 1, 2, 3, -1, 4, 7, 6, 5, -1, 0, 4, 5, 1, -1, 2, 6, 7, 3, -1, 3, 7, 4, 0, -1, 1, 5, 6, 2, -1
+            ]
+            creaseAngle 0.5
+          }
+        }
+        Pose {
+          translation -0.1 0 0.575
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.75 0.76 0.78
+                roughness 0.35
+                metalness 0.85
+              }
+              geometry Box {
+                size 0.16 0.475 0.55
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  name "KitchenHood"
+  boundingObject Pose {
+    translation 0 0 0.165
+    children [
+      Box {
+        size 0.6 0.975 0.33
+      }
+    ]
+  }
+}
+DEF CABINET_0 Solid {
+  translation -7.6708 1.6402 0
+  rotation 0 0 1 3.14159
+  children [
+    Transform {
+          scale 1 0.85 1
+          children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_Emissive.jpg"
+              ]
+            }
+          }
+          geometry Mesh {
+            url [
+              "meshes/encimera1.dae"
+            ]
+          }
+        }
+          ]
+        }
+  ]
+  name "Worktop1"
+  boundingObject Pose {
+    translation -0.0108 -0.25982 0.45
+    children [
+      Box {
+        size 0.4716 2.20886 0.9
+      }
+    ]
+  }
+}
+DEF CABINET_1 Solid {
+  translation -5.9413 0.4392 0
+  rotation 0 0 1 0
+  children [
+    Transform {
+          scale 1.15 1 1
+          children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_Emissive.jpg"
+              ]
+            }
+          }
+          geometry Mesh {
+            url [
+              "meshes/encimera2.dae"
+            ]
+          }
+        }
+          ]
+        }
+  ]
+  name "Worktop2"
+  boundingObject Pose {
+    translation -0.25875 0.01081 0.45014
+    children [
+      Box {
+        size 1.61 0.65163 0.89972
+      }
+    ]
+  }
+}
+DEF CABINET_2 Solid {
+  translation -4.95 1.095 0
+  rotation 0 0 1 0
+  children [
+    Transform {
+          scale 1.2 0.9 1
+          children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_Emissive.jpg"
+              ]
+            }
+          }
+          geometry Mesh {
+            url [
+              "meshes/encimera3.dae"
+            ]
+          }
+        }
+          ]
+        }
+  ]
+  name "Worktop3"
+  boundingObject Pose {
+    translation -0.00001 0.00503 0.45
+    children [
+      Box {
+        size 0.5779 1.90005 0.9
+      }
+    ]
+  }
+}
+DEF CABINET_3 Solid {
+  translation -7.5873 1.6211 0
+  rotation 0 0 1 -1.5708
+  children [
+    Transform {
+          scale 1 0.85 1
+          children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_Emissive.jpg"
+              ]
+            }
+          }
+          geometry Mesh {
+            url [
+              "meshes/encimera4.dae"
+            ]
+          }
+        }
+          ]
+        }
+  ]
+  name "Worktop4"
+  boundingObject Pose {
+    translation -0.27885 -0.1227 1.77
+    children [
+      Box {
+        size 1.65 0.31561 0.7
+      }
+    ]
+  }
+}
+DEF NIGHTSTAND_0 Solid {
+  translation -3.7 10.09 0
+  rotation 0 0 1 0
+  children [
+    Transform {
+          scale 1.2 1.2 1.2
+          children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/painted_wooden_nightstand/painted_wooden_nightstand_diff_2k.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/painted_wooden_nightstand/painted_wooden_nightstand_rough_2k.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/painted_wooden_nightstand/painted_wooden_nightstand_nor_gl_2k.jpg"
+              ]
+            }
+            occlusionMap ImageTexture {
+              url [
+                "textures/painted_wooden_nightstand/painted_wooden_nightstand_ao_2k.jpg"
+              ]
+            }
+            metalness 0
+          }
+          geometry Mesh {
+            url [
+              "meshes/painted_wooden_nightstand.obj"
+            ]
+          }
+        }
+          ]
+        }
+  ]
+  name "nightstand_bed0_right"
+  boundingObject Pose {
+    translation 0 0 0.36931
+    children [
+      Box {
+        size 0.60548 0.61046 0.73863
+      }
+    ]
+  }
+}
+DEF NIGHTSTAND_1 Solid {
+  translation -2.72 8 0
+  rotation 0 0 1 -1.5708
+  children [
+    Transform {
+          scale 0.85 0.85 0.85
+          children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/painted_wooden_nightstand/painted_wooden_nightstand_diff_2k.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/painted_wooden_nightstand/painted_wooden_nightstand_rough_2k.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/painted_wooden_nightstand/painted_wooden_nightstand_nor_gl_2k.jpg"
+              ]
+            }
+            occlusionMap ImageTexture {
+              url [
+                "textures/painted_wooden_nightstand/painted_wooden_nightstand_ao_2k.jpg"
+              ]
+            }
+            metalness 0
+          }
+          geometry Mesh {
+            url [
+              "meshes/painted_wooden_nightstand.obj"
+            ]
+          }
+        }
+          ]
+        }
+  ]
+  name "nightstand_far"
+  boundingObject Pose {
+    translation 0 0 0.2616
+    children [
+      Box {
+        size 0.42888 0.43241 0.52319
+      }
+    ]
+  }
+}
+DEF BED_0 Bed {
+  translation -5.1092 9.24 0
+  rotation 0 0 1 -1.5708
+  scale 1.1 1.2 1
+  name "bed(0)"
+}
+DEF TOILET_0 Toilet {
+  translation -0.6107 4.6899 0
+  rotation 0 0 1 3.14159
+  scale 1.15 1.15 1.15
+  name "toilet"
+}
+DEF shadow Shadow {
+  translation -4 2.5 0.0305
+  rotation 0 0 1 0.56
+}

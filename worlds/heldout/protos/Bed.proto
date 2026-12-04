@@ -1,0 +1,109 @@
+#VRML_SIM R2025a utf8
+# template language: javascript
+# HELDOUT COPY of the stock Webots R2025a PROTO, adding a `scale` field (Transform around children; scale baked into boundingObject by template).
+# license: Copyright Cyberbotics Ltd. Licensed for use only with Webots.
+# license url: https://cyberbotics.com/webots_assets_license
+# documentation url: https://webots.cloud/run?url=https://github.com/cyberbotics/webots/blob/released/projects/objects/bedroom/protos/Bed.proto
+# keywords: furniture/bedroom
+# Customizable bed with feet and one or 2 pillows.
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/PaintedWood.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/BrushedAluminium.proto"
+
+PROTO Bed [
+  field SFVec3f    translation        0 0 0
+  field SFRotation rotation           0 0 1 0
+  field SFVec3f    scale       1 1 1                 # heldout: Transform scale of the whole object
+  field SFString   name               "bed"
+  field SFNode     frameAppearance    PaintedWood { colorOverride 0.11 0.11 0.11 }                                                      # Defines the appearance of the frame.
+  field SFNode     mattressAppearance PBRAppearance { roughness 1 metalness 0 }                                                         # Defines the appearance of the mattress.
+  field SFNode     pillowAppearance   PBRAppearance { roughness 1 metalness 0 }                                                         # Defines the appearance of the pillows.
+  field SFNode     blanketAppearance  PBRAppearance { baseColorMap ImageTexture { url "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/Bed/textures/duvet.jpg" } roughness 1 metalness 0 }  # Defines the appearance of the blanket.
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Transform {
+        scale IS scale
+        children [
+      DEF MATTRESS Shape {
+        appearance IS mattressAppearance
+        geometry Mesh {
+          url "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/Bed/meshes/mattress.obj"
+        }
+      }
+      DEF BLANKET Shape {
+        appearance IS blanketAppearance
+        geometry Mesh {
+          url "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/Bed/meshes/blanket.obj"
+        }
+      }
+      DEF SCREWS Shape {
+        appearance BrushedAluminium {
+        }
+        geometry Mesh {
+          url "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/Bed/meshes/screws.obj"
+        }
+      }
+      DEF FRAME Shape {
+        appearance IS frameAppearance
+        geometry Mesh {
+          url "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/Bed/meshes/frame.obj"
+        }
+      }
+      DEF FRONT_PILLOWS Shape {
+        appearance IS pillowAppearance
+        geometry Mesh {
+          url "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/Bed/meshes/front_pillows.obj"
+        }
+      }
+      DEF BACK_PILLOWS Shape {
+        appearance IS pillowAppearance
+        geometry Mesh {
+          url "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/Bed/meshes/back_pillows.obj"
+        }
+      }
+    ]
+      }
+    ]
+    boundingObject Group {
+      children [
+        Pose {
+          translation %<= 0 * fields.scale.value.x >% %<= 0 * fields.scale.value.y >% %<= 0.45 * fields.scale.value.z >%
+          children [
+            Box {
+              size %<= 2.1 * fields.scale.value.x >% %<= 1.75 * fields.scale.value.y >% %<= 0.4 * fields.scale.value.z >%
+            }
+          ]
+        }
+        Pose {
+          translation %<= 1.01 * fields.scale.value.x >% %<= 0 * fields.scale.value.y >% %<= 0.42 * fields.scale.value.z >%
+          children [
+            Box {
+              size %<= 0.1 * fields.scale.value.x >% %<= 1.75 * fields.scale.value.y >% %<= 0.83 * fields.scale.value.z >%
+            }
+          ]
+        }
+        Pose {
+          translation %<= -1.01 * fields.scale.value.x >% %<= 0 * fields.scale.value.y >% %<= 0.63 * fields.scale.value.z >%
+          children [
+            Box {
+              size %<= 0.1 * fields.scale.value.x >% %<= 1.75 * fields.scale.value.y >% %<= 1.25 * fields.scale.value.z >%
+            }
+          ]
+        }
+        Pose {
+          translation %<= -0.71 * fields.scale.value.x >% %<= 0 * fields.scale.value.y >% %<= 0.79 * fields.scale.value.z >%
+          children [
+            Box {
+              size %<= 0.54 * fields.scale.value.x >% %<= 1.33 * fields.scale.value.y >% %<= 0.3 * fields.scale.value.z >%
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

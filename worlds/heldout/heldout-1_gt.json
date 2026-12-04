@@ -1,0 +1,1171 @@
+{
+ "world": "worlds/heldout/heldout-1.wbt",
+ "frame": "Webots world, metres, z up; yaw = rotation about +z (counter-clockwise from +x); (Webots 'yaw 0 faces +y' is a robot convention, not this one)",
+ "coordinate_shift_from_plan": [
+  -8.0,
+  0.0
+ ],
+ "rooms": {
+  "room_1": {
+   "polygon_world": [
+    [
+     -7.9,
+     0.1
+    ],
+    [
+     -1.6,
+     0.1
+    ],
+    [
+     -1.6,
+     3.0
+    ],
+    [
+     -4.2,
+     3.0
+    ],
+    [
+     -4.2,
+     6.2
+    ],
+    [
+     -7.9,
+     6.2
+    ]
+   ],
+   "area_m2": 30.11,
+   "convex": false,
+   "vertices": 6
+  },
+  "room_2": {
+   "polygon_world": [
+    [
+     -7.9,
+     6.4
+    ],
+    [
+     -2.5,
+     6.4
+    ],
+    [
+     -2.5,
+     10.4
+    ],
+    [
+     -7.9,
+     10.4
+    ]
+   ],
+   "area_m2": 21.6,
+   "convex": true,
+   "vertices": 4
+  },
+  "room_3": {
+   "polygon_world": [
+    [
+     -4.0,
+     3.2
+    ],
+    [
+     -0.1,
+     3.2
+    ],
+    [
+     -0.1,
+     6.2
+    ],
+    [
+     -4.0,
+     6.2
+    ]
+   ],
+   "area_m2": 11.7,
+   "convex": true,
+   "vertices": 4
+  }
+ },
+ "doors": {
+  "DOOR_0": {
+   "pose_xy": [
+    -6.4,
+    6.3
+   ],
+   "yaw": 1.5707963267948966,
+   "width": 1.0,
+   "height": 2.1,
+   "frame_thickness": 0.1,
+   "wall_axis": "x",
+   "wall_line": 6.3,
+   "rooms": [
+    "room_1",
+    "room_2"
+   ],
+   "open_leaf_swings_toward": [
+    0,
+    1
+   ],
+   "hinge_side_world": [
+    1.0,
+    -0.0
+   ],
+   "state": "open 90 deg at load (position -1.5708), as in threerooms-piso.wbt"
+  },
+  "DOOR_1": {
+   "pose_xy": [
+    -3.3,
+    6.3
+   ],
+   "yaw": -1.5707963267948966,
+   "width": 1.0,
+   "height": 2.1,
+   "frame_thickness": 0.1,
+   "wall_axis": "x",
+   "wall_line": 6.3,
+   "rooms": [
+    "room_2",
+    "room_3"
+   ],
+   "open_leaf_swings_toward": [
+    0,
+    -1
+   ],
+   "hinge_side_world": [
+    -1.0,
+    -0.0
+   ],
+   "state": "open 90 deg at load (position -1.5708), as in threerooms-piso.wbt"
+  },
+  "DOOR_2": {
+   "pose_xy": [
+    -4.1,
+    4.5
+   ],
+   "yaw": 0.0,
+   "width": 1.0,
+   "height": 2.1,
+   "frame_thickness": 0.1,
+   "wall_axis": "y",
+   "wall_line": -4.1,
+   "rooms": [
+    "room_1",
+    "room_3"
+   ],
+   "open_leaf_swings_toward": [
+    1,
+    0
+   ],
+   "hinge_side_world": [
+    0.0,
+    -1.0
+   ],
+   "state": "open 90 deg at load (position -1.5708), as in threerooms-piso.wbt"
+  }
+ },
+ "objects": [
+  {
+   "DEF": "CHAIR_0",
+   "wbt_name": "chair(0)",
+   "cls": "chair",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -6.6,
+    "y": 3.75,
+    "yaw": 1.5708
+   },
+   "origin_pose": {
+    "x": -6.6,
+    "y": 3.7696,
+    "yaw": 1.5708,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.6142,
+    0.575,
+    1.1491
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -6.3125,
+     3.4429
+    ],
+    [
+     -6.3125,
+     4.0571
+    ],
+    [
+     -6.8875,
+     4.0571
+    ],
+    [
+     -6.8875,
+     3.4429
+    ]
+   ]
+  },
+  {
+   "DEF": "CHAIR_1",
+   "wbt_name": "chair(1)",
+   "cls": "chair",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -5.95,
+    "y": 3.75,
+    "yaw": 1.5708
+   },
+   "origin_pose": {
+    "x": -5.95,
+    "y": 3.7696,
+    "yaw": 1.5708,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.6142,
+    0.575,
+    1.1491
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -5.6625,
+     3.4429
+    ],
+    [
+     -5.6625,
+     4.0571
+    ],
+    [
+     -6.2375,
+     4.0571
+    ],
+    [
+     -6.2375,
+     3.4429
+    ]
+   ]
+  },
+  {
+   "DEF": "CHAIR_2",
+   "wbt_name": "chair(2)",
+   "cls": "chair",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -2.4,
+    "y": 2.45,
+    "yaw": -1.1
+   },
+   "origin_pose": {
+    "x": -2.3913,
+    "y": 2.433,
+    "yaw": -1.1,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.5982,
+    0.56,
+    1.1192
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.12,
+    1.12,
+    1.12
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -2.7852,
+     2.5896
+    ],
+    [
+     -2.5139,
+     2.0564
+    ],
+    [
+     -2.0148,
+     2.3104
+    ],
+    [
+     -2.2861,
+     2.8436
+    ]
+   ]
+  },
+  {
+   "DEF": "CHAIR_3",
+   "wbt_name": "chair(3)",
+   "cls": "chair",
+   "room": "room_2",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -6.55,
+    "y": 8.0,
+    "yaw": 3.49159
+   },
+   "origin_pose": {
+    "x": -6.566,
+    "y": 7.9942,
+    "yaw": 3.49159,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.5341,
+    0.5,
+    0.9992
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -6.3849,
+     8.3264
+    ],
+    [
+     -6.8866,
+     8.1433
+    ],
+    [
+     -6.7151,
+     7.6736
+    ],
+    [
+     -6.2134,
+     7.8567
+    ]
+   ]
+  },
+  {
+   "DEF": "CHAIR_4",
+   "wbt_name": "chair(4)",
+   "cls": "chair",
+   "room": "room_2",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -4.7,
+    "y": 7.6,
+    "yaw": 2.0
+   },
+   "origin_pose": {
+    "x": -4.7062,
+    "y": 7.6137,
+    "yaw": 2.0,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.47,
+    0.44,
+    0.8793
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    0.88,
+    0.88,
+    0.88
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -4.4022,
+     7.4779
+    ],
+    [
+     -4.5978,
+     7.9052
+    ],
+    [
+     -4.9978,
+     7.7221
+    ],
+    [
+     -4.8022,
+     7.2948
+    ]
+   ]
+  },
+  {
+   "DEF": "CHAIR_5",
+   "wbt_name": "chair(5)",
+   "cls": "chair",
+   "room": "room_3",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -1.5,
+    "y": 4.95,
+    "yaw": -1.07
+   },
+   "origin_pose": {
+    "x": -1.4902,
+    "y": 4.932,
+    "yaw": -1.07,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.6409,
+    0.6,
+    1.1991
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -1.917,
+     5.0871
+    ],
+    [
+     -1.6093,
+     4.5248
+    ],
+    [
+     -1.083,
+     4.8129
+    ],
+    [
+     -1.3907,
+     5.3752
+    ]
+   ]
+  },
+  {
+   "DEF": "TABLE_0",
+   "wbt_name": "Table1",
+   "cls": "table",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -6.1,
+    "y": 4.4,
+    "yaw": 0.0
+   },
+   "origin_pose": {
+    "x": -6.1,
+    "y": 4.4,
+    "yaw": 0.0,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    2.2559,
+    1.3902,
+    0.877
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -7.2279,
+     3.7049
+    ],
+    [
+     -4.9721,
+     3.7049
+    ],
+    [
+     -4.9721,
+     5.0951
+    ],
+    [
+     -7.2279,
+     5.0951
+    ]
+   ]
+  },
+  {
+   "DEF": "TABLE_1",
+   "wbt_name": "WoodenTable(1)",
+   "cls": "table",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -3.2,
+    "y": 1.5,
+    "yaw": 0.0
+   },
+   "origin_pose": {
+    "x": -3.2,
+    "y": 1.5,
+    "yaw": 0.0,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    1.5,
+    0.9,
+    0.7995
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -3.95,
+     1.05
+    ],
+    [
+     -2.45,
+     1.05
+    ],
+    [
+     -2.45,
+     1.95
+    ],
+    [
+     -3.95,
+     1.95
+    ]
+   ]
+  },
+  {
+   "DEF": "TABLE_2",
+   "wbt_name": "desk",
+   "cls": "table",
+   "room": "room_2",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -7.45,
+    "y": 8.0,
+    "yaw": 0.0
+   },
+   "origin_pose": {
+    "x": -7.45,
+    "y": 8.0,
+    "yaw": 0.0,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.8408,
+    1.44,
+    0.852
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "z_min": -0.0,
+   "footprint_world": [
+    [
+     -7.8704,
+     7.28
+    ],
+    [
+     -7.0296,
+     7.28
+    ],
+    [
+     -7.0296,
+     8.72
+    ],
+    [
+     -7.8704,
+     8.72
+    ]
+   ]
+  },
+  {
+   "DEF": "TABLE_3",
+   "wbt_name": "Table1(1)",
+   "cls": "table",
+   "room": "room_3",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -1.7,
+    "y": 3.95,
+    "yaw": 0.0
+   },
+   "origin_pose": {
+    "x": -1.7,
+    "y": 3.95,
+    "yaw": 0.0,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    1.1344,
+    0.706,
+    0.7995
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -2.2672,
+     3.597
+    ],
+    [
+     -1.1328,
+     3.597
+    ],
+    [
+     -1.1328,
+     4.303
+    ],
+    [
+     -2.2672,
+     4.303
+    ]
+   ]
+  },
+  {
+   "DEF": "FRIDGE_0",
+   "wbt_name": "Fridge",
+   "cls": "refrigerator",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -7.45,
+    "y": 0.45,
+    "yaw": -1.5708
+   },
+   "origin_pose": {
+    "x": -7.45,
+    "y": 0.7599,
+    "yaw": -1.5708,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.6198,
+    0.8151,
+    1.7899
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.15,
+    1.2,
+    0.9
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -7.8575,
+     0.7599
+    ],
+    [
+     -7.8575,
+     0.1401
+    ],
+    [
+     -7.0425,
+     0.1401
+    ],
+    [
+     -7.0425,
+     0.7599
+    ]
+   ],
+   "fridge_origin_note": "mesh origin is on the FRONT face plane, mid-width; footprint centre lies local +x*(0.2695*scale_x) from the origin; c3a_objects.REF_OFFSET uses the unscaled 0.2695"
+  },
+  {
+   "DEF": "HOOD_0",
+   "wbt_name": "KitchenHood",
+   "cls": "hood",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -6.2,
+    "y": 0.41,
+    "yaw": 1.5708
+   },
+   "origin_pose": {
+    "x": -6.2,
+    "y": 0.41,
+    "yaw": 1.5708,
+    "z": 1.6
+   },
+   "extent_wdh": [
+    0.6,
+    0.972,
+    0.935
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.2,
+    0.75,
+    1.1
+   ],
+   "z_min": 1.6,
+   "footprint_world": [
+    [
+     -5.714,
+     0.11
+    ],
+    [
+     -5.714,
+     0.71
+    ],
+    [
+     -6.686,
+     0.71
+    ],
+    [
+     -6.686,
+     0.11
+    ]
+   ],
+   "extent_note": "tapered box 0.3 m + chimney box to 0.85 m; z_min is the hood's underside at 1.6 m above floor"
+  },
+  {
+   "DEF": "CABINET_0",
+   "wbt_name": "Worktop1",
+   "cls": "cabinet",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -7.66,
+    "y": 1.9,
+    "yaw": 3.14159
+   },
+   "origin_pose": {
+    "x": -7.6708,
+    "y": 1.6402,
+    "yaw": 3.14159,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.4716,
+    2.2089,
+    0.9
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.0,
+    0.85,
+    1.0
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -7.4242,
+     3.0044
+    ],
+    [
+     -7.8958,
+     3.0044
+    ],
+    [
+     -7.8958,
+     0.7956
+    ],
+    [
+     -7.4242,
+     0.7956
+    ]
+   ]
+  },
+  {
+   "DEF": "CABINET_1",
+   "wbt_name": "Worktop2",
+   "cls": "cabinet",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -6.2,
+    "y": 0.45,
+    "yaw": 0.0
+   },
+   "origin_pose": {
+    "x": -5.9413,
+    "y": 0.4392,
+    "yaw": 0.0,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    1.61,
+    0.6516,
+    0.8997
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.15,
+    1.0,
+    1.0
+   ],
+   "z_min": 0.0003,
+   "footprint_world": [
+    [
+     -7.005,
+     0.1242
+    ],
+    [
+     -5.395,
+     0.1242
+    ],
+    [
+     -5.395,
+     0.7758
+    ],
+    [
+     -7.005,
+     0.7758
+    ]
+   ]
+  },
+  {
+   "DEF": "CABINET_2",
+   "wbt_name": "Worktop3",
+   "cls": "cabinet",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -4.95,
+    "y": 1.1,
+    "yaw": 0.0
+   },
+   "origin_pose": {
+    "x": -4.95,
+    "y": 1.095,
+    "yaw": 0.0,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.5779,
+    1.9001,
+    0.9
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.2,
+    0.9,
+    1.0
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -5.2389,
+     0.15
+    ],
+    [
+     -4.6611,
+     0.15
+    ],
+    [
+     -4.6611,
+     2.05
+    ],
+    [
+     -5.2389,
+     2.05
+    ]
+   ]
+  },
+  {
+   "DEF": "CABINET_3",
+   "wbt_name": "Worktop4",
+   "cls": "cabinet",
+   "room": "room_1",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -7.71,
+    "y": 1.9,
+    "yaw": -1.5708
+   },
+   "origin_pose": {
+    "x": -7.5873,
+    "y": 1.6211,
+    "yaw": -1.5708,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    1.65,
+    0.3156,
+    0.7
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.0,
+    0.85,
+    1.0
+   ],
+   "z_min": 1.42,
+   "footprint_world": [
+    [
+     -7.8678,
+     2.725
+    ],
+    [
+     -7.8678,
+     1.075
+    ],
+    [
+     -7.5522,
+     1.075
+    ],
+    [
+     -7.5522,
+     2.725
+    ]
+   ]
+  },
+  {
+   "DEF": "NIGHTSTAND_0",
+   "wbt_name": "nightstand_bed0_right",
+   "cls": "nightstand",
+   "room": "room_2",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -3.7,
+    "y": 10.09,
+    "yaw": 0.0
+   },
+   "origin_pose": {
+    "x": -3.7,
+    "y": 10.09,
+    "yaw": 0.0,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.6055,
+    0.6105,
+    0.7386
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -4.0027,
+     9.7848
+    ],
+    [
+     -3.3973,
+     9.7848
+    ],
+    [
+     -3.3973,
+     10.3952
+    ],
+    [
+     -4.0027,
+     10.3952
+    ]
+   ]
+  },
+  {
+   "DEF": "NIGHTSTAND_1",
+   "wbt_name": "nightstand_far",
+   "cls": "nightstand",
+   "room": "room_2",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -2.72,
+    "y": 8.0,
+    "yaw": -1.5708
+   },
+   "origin_pose": {
+    "x": -2.72,
+    "y": 8.0,
+    "yaw": -1.5708,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.4289,
+    0.4324,
+    0.5232
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    0.85,
+    0.85,
+    0.85
+   ],
+   "z_min": 0.0,
+   "footprint_world": [
+    [
+     -2.9362,
+     8.2144
+    ],
+    [
+     -2.9362,
+     7.7856
+    ],
+    [
+     -2.5038,
+     7.7856
+    ],
+    [
+     -2.5038,
+     8.2144
+    ]
+   ]
+  },
+  {
+   "DEF": "BED_0",
+   "wbt_name": "bed(0)",
+   "cls": "bed",
+   "room": "room_2",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -5.1,
+    "y": 9.24,
+    "yaw": -1.5708
+   },
+   "origin_pose": {
+    "x": -5.1092,
+    "y": 9.24,
+    "yaw": -1.5708,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    2.2985,
+    2.1186,
+    1.2501
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.1,
+    1.2,
+    1.0
+   ],
+   "z_min": 0.0047,
+   "footprint_world": [
+    [
+     -6.1593,
+     10.3892
+    ],
+    [
+     -6.1593,
+     8.0908
+    ],
+    [
+     -4.0407,
+     8.0908
+    ],
+    [
+     -4.0407,
+     10.3892
+    ]
+   ],
+   "extent_frame": {
+    "wdh": [
+     2.2985,
+     2.0765,
+     1.2501
+    ],
+    "z_min": 0.0047,
+    "centre_xy": [
+     -5.1092,
+     9.24
+    ],
+    "note": "bed frame (headboard 1.255 m incl.), mesh frame.obj"
+   },
+   "extent_mattress": {
+    "wdh": [
+     2.1681,
+     1.8854,
+     0.2473
+    ],
+    "z_min": 0.3614,
+    "centre_xy": [
+     -5.1097,
+     9.24
+    ],
+    "note": "mattress only, mesh mattress.obj"
+   },
+   "extent_whole_assembly_note": "extent_wdh = union of frame, screws, mattress, blanket and pillows (all Bed.proto meshes); pose = centre of that union"
+  },
+  {
+   "DEF": "TOILET_0",
+   "wbt_name": "toilet",
+   "cls": "toilet",
+   "room": "room_3",
+   "pose_ref": "footprint_centre_of_mesh_bbox",
+   "pose": {
+    "x": -0.535,
+    "y": 4.7,
+    "yaw": 3.14159
+   },
+   "origin_pose": {
+    "x": -0.6107,
+    "y": 4.6899,
+    "yaw": 3.14159,
+    "z": 0.0
+   },
+   "extent_wdh": [
+    0.8491,
+    0.6774,
+    1.162
+   ],
+   "extent_axes": "w along object-local x, d along local y, h along z (at world scale, after the scale below)",
+   "scale": [
+    1.15,
+    1.15,
+    1.15
+   ],
+   "z_min": 0.0024,
+   "footprint_world": [
+    [
+     -0.1105,
+     5.0387
+    ],
+    [
+     -0.9595,
+     5.0387
+    ],
+    [
+     -0.9595,
+     4.3613
+    ],
+    [
+     -0.1105,
+     4.3613
+    ]
+   ]
+  }
+ ],
+ "robot_start": {
+  "x": -4.0,
+  "y": 2.5,
+  "yaw": 0.56,
+  "room": "room_1",
+  "doors_in_room": [
+   "DOOR_0",
+   "DOOR_2"
+  ]
+ },
+ "wall_thickness": 0.2,
+ "wall_height": 3.0,
+ "notes": [
+  "room polygons are the free interior (wall faces), clean analytic vertices; wbt_rooms.rooms() with patched seeds/door lines returns the same polygons within 2 cm",
+  "door width = size.y = 1.0; door pose is the Door node translation (on the wall centre line, mid-opening)"
+ ]
+}
