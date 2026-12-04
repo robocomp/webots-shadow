@@ -1,0 +1,207 @@
+{
+ "world": "worlds/heldout/heldout-1.wbt",
+ "world_sha256": "ad178a349f057ebb64a1fa9eff36f232852fdb4af9165cd8305b79a18dd21ac8",
+ "meaning": "back_local = the object's LOCAL axis (node frame, before yaw) on which its class's back face lies: chair backrest, bed headboard, toilet tank, nightstand back panel, fridge/hood/worktop the side away from the door/opening/handles. Tables: an arbitrary convention axis (symmetric class).",
+ "objects": [
+  {
+   "key": "CHAIR_0",
+   "name": "chair(0)",
+   "cls": "chair",
+   "back_local": "-x",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "CHAIR_0"
+  },
+  {
+   "key": "CHAIR_1",
+   "name": "chair(1)",
+   "cls": "chair",
+   "back_local": "-x",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "CHAIR_1"
+  },
+  {
+   "key": "CHAIR_2",
+   "name": "chair(2)",
+   "cls": "chair",
+   "back_local": "-x",
+   "snap_deg": 0.2,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "CHAIR_2"
+  },
+  {
+   "key": "CHAIR_3",
+   "name": "chair(3)",
+   "cls": "chair",
+   "back_local": "-x",
+   "snap_deg": 0.2,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "CHAIR_3"
+  },
+  {
+   "key": "CHAIR_4",
+   "name": "chair(4)",
+   "cls": "chair",
+   "back_local": "-x",
+   "snap_deg": 0.3,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "CHAIR_4"
+  },
+  {
+   "key": "CHAIR_5",
+   "name": "chair(5)",
+   "cls": "chair",
+   "back_local": "-x",
+   "snap_deg": 0.6,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "CHAIR_5"
+  },
+  {
+   "key": "TABLE_0",
+   "name": "Table1",
+   "cls": "table",
+   "back_local": "+x",
+   "snap_deg": 0.0,
+   "source": "convention only: symmetric class (table, c2v)",
+   "confidence": "n/a",
+   "def": "TABLE_0"
+  },
+  {
+   "key": "TABLE_1",
+   "name": "WoodenTable(1)",
+   "cls": "table",
+   "back_local": "+x",
+   "snap_deg": 0.0,
+   "source": "convention only: symmetric class (table, c2v)",
+   "confidence": "n/a",
+   "def": "TABLE_1"
+  },
+  {
+   "key": "TABLE_2",
+   "name": "desk",
+   "cls": "table",
+   "back_local": "+x",
+   "snap_deg": 0.0,
+   "source": "convention only: symmetric class (table, c2v)",
+   "confidence": "n/a",
+   "def": "TABLE_2"
+  },
+  {
+   "key": "TABLE_3",
+   "name": "Table1(1)",
+   "cls": "table",
+   "back_local": "+x",
+   "snap_deg": 0.0,
+   "source": "convention only: symmetric class (table, c2v)",
+   "confidence": "n/a",
+   "def": "TABLE_3"
+  },
+  {
+   "key": "FRIDGE_0",
+   "name": "Fridge",
+   "cls": "refrigerator",
+   "back_local": "+x",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "medium",
+   "def": "FRIDGE_0"
+  },
+  {
+   "key": "HOOD_0",
+   "name": "KitchenHood",
+   "cls": "hood",
+   "back_local": "-x",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "HOOD_0"
+  },
+  {
+   "key": "CABINET_0",
+   "name": "Worktop1",
+   "cls": "cabinet",
+   "back_local": "+x",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "CABINET_0"
+  },
+  {
+   "key": "CABINET_1",
+   "name": "Worktop2",
+   "cls": "cabinet",
+   "back_local": "-y",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "CABINET_1"
+  },
+  {
+   "key": "CABINET_2",
+   "name": "Worktop3",
+   "cls": "cabinet",
+   "back_local": "+y",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "uncertain (front not seen; yaw graded modulo 180 by registry rule)",
+   "def": "CABINET_2"
+  },
+  {
+   "key": "CABINET_3",
+   "name": "Worktop4",
+   "cls": "cabinet",
+   "back_local": "-y",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "CABINET_3"
+  },
+  {
+   "key": "NIGHTSTAND_0",
+   "name": "nightstand_bed0_right",
+   "cls": "nightstand",
+   "back_local": "+y",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "NIGHTSTAND_0"
+  },
+  {
+   "key": "NIGHTSTAND_1",
+   "name": "nightstand_far",
+   "cls": "nightstand",
+   "back_local": "+y",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "NIGHTSTAND_1"
+  },
+  {
+   "key": "BED_0",
+   "name": "bed(0)",
+   "cls": "bed",
+   "back_local": "-x",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "BED_0"
+  },
+  {
+   "key": "TOILET_0",
+   "name": "toilet",
+   "cls": "toilet",
+   "back_local": "-x",
+   "snap_deg": 0.0,
+   "source": "blind orientation check (renders) + PROTO/mesh",
+   "confidence": "high",
+   "def": "TOILET_0"
+  }
+ ]
+}

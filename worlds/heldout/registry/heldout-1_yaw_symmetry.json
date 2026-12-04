@@ -1,0 +1,12 @@
+{
+ "world": "worlds/heldout/heldout-1.wbt",
+ "world_sha256": "ad178a349f057ebb64a1fa9eff36f232852fdb4af9165cd8305b79a18dd21ac8",
+ "meaning": "yaw graded modulo period_deg for these objects (registered list; not inferred from results). Every other object: full 360.",
+ "objects": {
+  "TABLE_0": 180,
+  "TABLE_1": 180,
+  "TABLE_2": 180,
+  "TABLE_3": 180,
+  "CABINET_2": 180
+ }
+}
