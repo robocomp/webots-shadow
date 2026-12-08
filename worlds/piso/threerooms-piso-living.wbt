@@ -1,0 +1,3336 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "/home/pbustos/robocomp/components/webots-shadow/protos/Shadow.proto"
+EXTERNPROTO "/home/pbustos/robocomp/components/webots-shadow/protos/Door.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/drinks/protos/BeerBottle.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/utensils/protos/Plate.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/utensils/protos/Glass.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/utensils/protos/Wineglass.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/utensils/protos/Fork.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/utensils/protos/Knife.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/kitchen/utensils/protos/Spoon.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/drinks/protos/WaterBottle.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/chairs/protos/Chair.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/tables/protos/Desk.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/Bed.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/computers/protos/Monitor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/computers/protos/Keyboard.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bathroom/protos/Toilet.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bathroom/protos/Bathtube.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/cabinet/protos/Cabinet.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/cabinet/protos/CabinetHandle.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/VarnishedPine.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/PaintedWood.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/PhotoFrame.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/paintings/protos/PortraitPainting.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/living_room_furniture/protos/Sofa.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/plants/protos/PottedTree.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/living_room_furniture/protos/Armchair.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/tables/protos/Table.proto"
+
+WorldInfo {
+  basicTimeStep 8
+  contactProperties [
+    ContactProperties {
+      material1 "InteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation -0.785398 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+    ContactProperties {
+      material1 "DriveWheelMat"
+      coulombFriction [
+        1.2
+      ]
+      bounce 0
+      bounceVelocity 0
+      softCFM 0.0005
+    }
+    ContactProperties {
+      material1 "CasterMat"
+      coulombFriction [
+        0.9
+      ]
+      bounce 0
+      bounceVelocity 0
+      softCFM 0.002
+    }
+    ContactProperties {
+      material1 "ExteriorWheelMat"
+      coulombFriction [
+        0, 2, 0
+      ]
+      frictionRotation 0.785398 0
+      bounce 0
+      forceDependentSlip [
+        10, 0
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.5694969136918782 0.5927448487480055 0.5694969794284509 2.071462014924412
+  position -2.7725477583217706 8.82066586468535 19.4422590394425
+  follow "shadow"
+  followType "None"
+}
+TexturedBackground {
+}
+Group {
+  children [
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -6.51 2 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -6.51 3.6 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -6.51 5.2 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.91 2 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.91 3.6 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.91 5.2 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.91 6.8 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -4.91 8.4 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.31 2 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.31 3.6 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.31 5.2 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -1.71 2 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -1.71 3.6 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -1.71 5.2 2.9
+      radius 18
+    }
+  ]
+}
+Group {
+}
+TexturedBackgroundLight {
+}
+Group {
+  children [
+    Solid {
+      translation -6.77985 0.173777 0
+      children [
+        Transform {
+          scale 1.3333333 1 1
+          children [
+            Shape {
+              appearance PBRAppearance {
+              }
+              geometry Mesh {
+                url [
+                  "meshes/heater.dae"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+      name "Heater"
+      boundingObject Pose {
+        translation -0.02 0.005 0.398
+        children [
+          Box {
+            size 1.5013 0.116 0.8
+          }
+        ]
+      }
+    }
+    Solid {
+      translation -1.86985 0.173777 0
+      children [
+        Transform {
+          scale 1.3333333 1 1
+          children [
+            Shape {
+              appearance PBRAppearance {
+              }
+              geometry Mesh {
+                url [
+                  "meshes/heater.dae"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+      name "Heater(2)"
+      boundingObject Pose {
+        translation -0.02 0.005 0.398
+        children [
+          Box {
+            size 1.5013 0.116 0.8
+          }
+        ]
+      }
+    }
+    Desk {
+      translation 0.19357 2.36267 0
+    }
+    DEF TABLE_ROUND Solid {
+      translation -6.68445 1.87241 0
+      children [
+        Pose {
+          translation 0 0 0.725
+          children [
+            Shape {
+              appearance PBRAppearance {
+                roughness 0.2
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.03
+                radius 0.5
+                subdivision 48
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.37
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.95 0.95
+                roughness 0.35
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.68
+                radius 0.065
+                subdivision 24
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.015
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.95 0.95 0.95
+                roughness 0.35
+                metalness 0
+              }
+              geometry Cylinder {
+                height 0.03
+                radius 0.36
+                subdivision 48
+              }
+            }
+          ]
+        }
+      ]
+      name "RoundTable"
+      boundingObject Group {
+        children [
+          Pose {
+            translation 0 0 0.725
+            children [
+              Cylinder {
+                height 0.03
+                radius 0.5
+                subdivision 48
+              }
+            ]
+          }
+          Pose {
+            translation 0 0 0.37
+            children [
+              Cylinder {
+                height 0.68
+                radius 0.065
+                subdivision 24
+              }
+            ]
+          }
+          Pose {
+            translation 0 0 0.015
+            children [
+              Cylinder {
+                height 0.03
+                radius 0.36
+                subdivision 48
+              }
+            ]
+          }
+        ]
+      }
+    }
+    Solid {
+      translation -4.47 4.71 3
+      rotation 1 0 0 3.14159
+      children [
+        Shape {
+          appearance PBRAppearance {
+            roughness 1
+            metalness 0
+          }
+          geometry Plane {
+            size 9 10
+          }
+        }
+      ]
+      name "Ceiling"
+    }
+    DEF FRIDGE_0 Solid {
+      translation -7.7932 3.95066 -2.83525e-14
+      rotation -9.58979e-09 1.27237e-14 -1 -3.1415853071795863
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/fridge/fridge_Fridge_Emissive.jpg"
+              ]
+            }
+          }
+          geometry Mesh {
+            url [
+              "meshes/fridge.dae"
+            ]
+          }
+        }
+      ]
+      name "Fridge"
+      boundingObject Mesh {
+        url [
+          "meshes/fridge.dae"
+        ]
+      }
+    }
+    Solid {
+      children [
+        Transform {
+          translation -0.01277 0.01388 0
+          scale 0.997 0.997 1
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "textures/laminate_floor/laminate_floor_03_diff_2k.jpg"
+                  ]
+                }
+                roughnessMap ImageTexture {
+                  url [
+                    "textures/laminate_floor/laminate_floor_03_rough_2k.jpg"
+                  ]
+                }
+                normalMap ImageTexture {
+                  url [
+                    "textures/laminate_floor/laminate_floor_03_nor_dx_2k.jpg"
+                  ]
+                }
+                occlusionMap ImageTexture {
+                  url [
+                    "textures/laminate_floor/laminate_floor_03_ao_2k.jpg"
+                  ]
+                }
+              }
+              geometry Mesh {
+                url [
+                  "meshes/rodapies.dae"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+      name "Rodapies"
+      boundingObject Mesh {
+        url [
+          "meshes/rodapies.dae"
+        ]
+      }
+    }
+    Solid {
+      translation -1.75132 -0.711225 0
+      children [
+        Solid {
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "textures/pizarra/pizarra_Pizarra_BaseColor.jpg"
+                  ]
+                }
+                roughnessMap ImageTexture {
+                  url [
+                    "textures/pizarra/pizarra_Pizarra_Roughness.jpg"
+                  ]
+                }
+                metalnessMap ImageTexture {
+                  url [
+                    "textures/pizarra/pizarra_Pizarra_Metallic.jpg"
+                  ]
+                }
+                normalMap ImageTexture {
+                  url [
+                    "textures/pizarra/pizarra_Pizarra_Normal.jpg"
+                  ]
+                }
+                emissiveColorMap ImageTexture {
+                  url [
+                    "textures/pizarra/pizarra_Pizarra_Emissive.jpg"
+                  ]
+                }
+              }
+              geometry Mesh {
+                url [
+                  "meshes/blackboard.dae"
+                ]
+              }
+            }
+          ]
+          boundingObject Mesh {
+            url [
+              "meshes/blackboard.dae"
+            ]
+          }
+        }
+      ]
+      name "Blackboard"
+      boundingObject Mesh {
+        url [
+          "meshes/blackboard.dae"
+        ]
+      }
+    }
+    Solid {
+      translation -1.65 7.166 1.4
+      children [
+        Pose {
+          translation 0 -0.015 0
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.75 0.76 0.78
+                roughness 0.35
+                metalness 0.85
+              }
+              geometry Box {
+                size 2.08 0.03 1.08
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 -0.02 0
+          children [
+            Shape {
+              appearance PBRAppearance {
+                roughness 0.12
+                metalness 0
+              }
+              geometry Box {
+                size 2 0.04 1
+              }
+            }
+          ]
+        }
+      ]
+      name "Whiteboard"
+      boundingObject Pose {
+        translation 0 -0.02 0
+        children [
+          Box {
+            size 2.08 0.04 1.08
+          }
+        ]
+      }
+    }
+    Solid {
+      translation -0.090218 4 1.5
+      rotation 0.5653478633933162 -0.5832588590654292 -0.5832588590654292 2.112493
+      children [
+        Pose {
+          translation 0 0 0.006
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.2 0.2 0.22
+                roughness 0.6
+                metalness 0
+              }
+              geometry Box {
+                size 3.02 1.22 0.012
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0 0 0.013
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "textures/robolab/poster_robolab.png"
+                  ]
+                }
+                roughness 0.6
+                metalness 0
+              }
+              geometry Plane {
+                size 3 1.2
+              }
+            }
+          ]
+        }
+      ]
+      name "Poster"
+      boundingObject Pose {
+        translation 0 0 0.006
+        children [
+          Box {
+            size 3.02 1.22 0.012
+          }
+        ]
+      }
+    }
+    DEF CABINET_3 Solid {
+      translation -7.31334 6.73255 0
+      rotation 0 0 1 3.14159
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/worktop_4/encimera4_Worktop_4_Emissive.jpg"
+              ]
+            }
+          }
+          geometry Mesh {
+            url [
+              "meshes/encimera4.dae"
+            ]
+          }
+        }
+      ]
+      name "Worktop4"
+      boundingObject Mesh {
+        url [
+          "meshes/encimera4.dae"
+        ]
+      }
+    }
+    DEF CABINET_0 Solid {
+      translation -8.17593 5.43893 -0.14
+      rotation 0 0 1 -3.1415853071795863
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/worktop_1/encimera1_Worktop1_Emissive.jpg"
+              ]
+            }
+          }
+          geometry Mesh {
+            url [
+              "meshes/encimera1.dae"
+            ]
+          }
+        }
+      ]
+      name "Worktop1"
+      boundingObject Mesh {
+        url [
+          "meshes/encimera1.dae"
+        ]
+      }
+    }
+    DEF CABINET_1 Solid {
+      translation -7.42283 6.66977 -0.02
+      rotation 0 0 1 3.14159
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/worktop_2/encimera2_Worktop2_Emissive.jpg"
+              ]
+            }
+            name "Worktop2"
+          }
+          geometry Mesh {
+            url [
+              "meshes/encimera2.dae"
+            ]
+          }
+        }
+      ]
+      name "Worktop2"
+      boundingObject Mesh {
+        url [
+          "meshes/encimera2.dae"
+        ]
+      }
+    }
+    DEF DOOR_0 Door {
+      hidden translation_4 0.5750000043280338 -0.37600002076261274 3.079314581100334e-12
+      hidden rotation_4 0 0 -1 1.570796417040855
+      translation -3.58277 7.22555 0
+      rotation 0 0 -1 1.57
+      name "Door"
+      size 0.1 1 2.1
+      position -1.5708746938036633
+      frameHeight 2.1
+      doorAppearance PBRAppearance {
+        baseColor 0.532 0.747 0.481
+        roughness 0.8
+        metalness 0
+      }
+    }
+    DEF DOOR_1 Door {
+      hidden translation_4 0.5115085896411502 -0.21792670178943047 8.934408768368485e-12
+      hidden rotation_4 0 0 -1 1.2178854430437724
+      translation -4.76901 9.3796 0
+      rotation 0 0 1 -1.5857206
+      name "Door(1)"
+      size 0.1 1 2.1
+      position -1.2178854430437727
+      frameHeight 2.1
+      doorAppearance PBRAppearance {
+        baseColor 0.532 0.747 0.481
+        roughness 0.8
+        metalness 0
+      }
+    }
+    DEF CABINET_2 Solid {
+      translation -6.24566 5.91599 -2.22045e-14
+      rotation 0 0 1 1.62771e-06
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_BaseColor.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_Roughness.jpg"
+              ]
+            }
+            metalnessMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_Metallic.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_Normal.jpg"
+              ]
+            }
+            emissiveColorMap ImageTexture {
+              url [
+                "textures/worktop_3/encimera3_Worktop_3_Emissive.jpg"
+              ]
+            }
+            name "worktop_3"
+          }
+          geometry Mesh {
+            url [
+              "meshes/encimera3.dae"
+            ]
+          }
+        }
+      ]
+      name "Worktop3"
+      boundingObject Mesh {
+        url [
+          "meshes/encimera3.dae"
+        ]
+      }
+    }
+    Solid {
+      translation -8.225 4.9 0.905
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.93 0.93 0.9
+            roughness 0.5
+            metalness 0.1
+          }
+          geometry Box {
+            size 0.35 0.48 0.29
+          }
+        }
+        Pose {
+          translation 0.176 -0.07 0
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.05 0.05 0.06
+                roughness 0.15
+                metalness 0.3
+              }
+              geometry Box {
+                size 0.015 0.3 0.22
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.182 0.11 0
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.2 0.2 0.22
+                roughness 0.3
+                metalness 0.8
+              }
+              geometry Box {
+                size 0.02 0.02 0.2
+              }
+            }
+          ]
+        }
+        Pose {
+          translation 0.176 0.18 0
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.1 0.1 0.11
+                roughness 0.35
+                metalness 0.4
+              }
+              geometry Box {
+                size 0.014 0.1 0.24
+              }
+            }
+          ]
+        }
+      ]
+      name "Microwave"
+      boundingObject Box {
+        size 0.35 0.48 0.29
+      }
+    }
+    DEF HOOD_0 Solid {
+      translation -8.15 5.7 1.6
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.75 0.76 0.78
+            roughness 0.35
+            metalness 0.85
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [
+                -0.25 -0.648 0
+                0.25 -0.648 0
+                0.25 0.648 0
+                -0.25 0.648 0
+                -0.09 -0.302 0.3
+                0.09 -0.302 0.3
+                0.09 0.302 0.3
+                -0.09 0.302 0.3
+              ]
+            }
+            coordIndex [
+              0, 1, 2, 3, -1, 4, 7, 6, 5, -1, 0, 4, 5, 1, -1, 2, 6, 7, 3, -1, 3, 7, 4, 0, -1, 1, 5, 6, 2, -1
+            ]
+            creaseAngle 0.5
+          }
+        }
+        Pose {
+          translation -0.1 0 0.575
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.75 0.76 0.78
+                roughness 0.35
+                metalness 0.85
+              }
+              geometry Box {
+                size 0.16 0.475 0.55
+              }
+            }
+          ]
+        }
+      ]
+      name "KitchenHood"
+      boundingObject Pose {
+        translation 0 0 0.15
+        children [
+          Box {
+            size 0.5 1.3 0.3
+          }
+        ]
+      }
+    }
+    Solid {
+      translation -8.3 -1.51 0
+      rotation 0 0 1 -1.5708
+      children [
+        Pose {
+          translation -4.4 0 0.2
+          children [
+            DEF CUBE_ORANGE Group {
+              children [
+                Pose {
+                  translation 0 -0.191 0
+                  children [
+                    Shape {
+                      appearance DEF APP_ORANGE PBRAppearance {
+                        baseColor 0.85 0.38 0.1
+                        roughness 0.6
+                        metalness 0
+                      }
+                      geometry DEF BXBACK Box {
+                        size 0.4 0.018 0.4
+                      }
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 0.191
+                  children [
+                    Shape {
+                      appearance USE APP_ORANGE
+                      geometry DEF BXTB Box {
+                        size 0.4 0.4 0.018
+                      }
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 -0.191
+                  children [
+                    Shape {
+                      appearance USE APP_ORANGE
+                      geometry USE BXTB
+                    }
+                  ]
+                }
+                Pose {
+                  translation -0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_ORANGE
+                      geometry DEF BXLR Box {
+                        size 0.018 0.4 0.4
+                      }
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_ORANGE
+                      geometry USE BXLR
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+        Pose {
+          translation -3.98 0 0.2
+          children [
+            USE CUBE_ORANGE
+          ]
+        }
+        Pose {
+          translation -4.4 0 0.62
+          children [
+            USE CUBE_ORANGE
+          ]
+        }
+        Pose {
+          translation -3.98 0 0.62
+          children [
+            USE CUBE_ORANGE
+          ]
+        }
+        Pose {
+          translation -3.56 0 0.2
+          children [
+            DEF CUBE_GRAY Group {
+              children [
+                Pose {
+                  translation 0 -0.191 0
+                  children [
+                    Shape {
+                      appearance DEF APP_GRAY PBRAppearance {
+                        baseColor 0.55 0.56 0.57
+                        roughness 0.7
+                        metalness 0
+                      }
+                      geometry USE BXBACK
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 0.191
+                  children [
+                    Shape {
+                      appearance USE APP_GRAY
+                      geometry USE BXTB
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 -0.191
+                  children [
+                    Shape {
+                      appearance USE APP_GRAY
+                      geometry USE BXTB
+                    }
+                  ]
+                }
+                Pose {
+                  translation -0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_GRAY
+                      geometry USE BXLR
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_GRAY
+                      geometry USE BXLR
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+        Pose {
+          translation -3.56 0 0.62
+          children [
+            USE CUBE_GRAY
+          ]
+        }
+        Pose {
+          translation -3.98 0 1.04
+          children [
+            DEF CUBE_WHITE Group {
+              children [
+                Pose {
+                  translation 0 -0.191 0
+                  children [
+                    Shape {
+                      appearance DEF APP_WHITE PBRAppearance {
+                        baseColor 0.92 0.92 0.9
+                        roughness 0.7
+                        metalness 0
+                      }
+                      geometry USE BXBACK
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 0.191
+                  children [
+                    Shape {
+                      appearance USE APP_WHITE
+                      geometry USE BXTB
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 -0.191
+                  children [
+                    Shape {
+                      appearance USE APP_WHITE
+                      geometry USE BXTB
+                    }
+                  ]
+                }
+                Pose {
+                  translation -0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_WHITE
+                      geometry USE BXLR
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_WHITE
+                      geometry USE BXLR
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+        Pose {
+          translation -3.56 0 1.04
+          children [
+            USE CUBE_WHITE
+          ]
+        }
+        Pose {
+          translation -4.82 0 1.9
+          children [
+            DEF CUBE_CHAR Group {
+              children [
+                Pose {
+                  translation 0 -0.191 0
+                  children [
+                    Shape {
+                      appearance DEF APP_CHAR PBRAppearance {
+                        baseColor 0.12 0.12 0.13
+                        roughness 0.6
+                        metalness 0
+                      }
+                      geometry USE BXBACK
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 0.191
+                  children [
+                    Shape {
+                      appearance USE APP_CHAR
+                      geometry USE BXTB
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 -0.191
+                  children [
+                    Shape {
+                      appearance USE APP_CHAR
+                      geometry USE BXTB
+                    }
+                  ]
+                }
+                Pose {
+                  translation -0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_CHAR
+                      geometry USE BXLR
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_CHAR
+                      geometry USE BXLR
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+        Pose {
+          translation -4.4 0 2.32
+          children [
+            USE CUBE_CHAR
+          ]
+        }
+        Pose {
+          translation -3.14 0 1.5
+          children [
+            DEF CUBE_NAVY Group {
+              children [
+                Pose {
+                  translation 0 -0.191 0
+                  children [
+                    Shape {
+                      appearance DEF APP_NAVY PBRAppearance {
+                        baseColor 0.16 0.22 0.33
+                        roughness 0.6
+                        metalness 0
+                      }
+                      geometry USE BXBACK
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 0.191
+                  children [
+                    Shape {
+                      appearance USE APP_NAVY
+                      geometry USE BXTB
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0 0 -0.191
+                  children [
+                    Shape {
+                      appearance USE APP_NAVY
+                      geometry USE BXTB
+                    }
+                  ]
+                }
+                Pose {
+                  translation -0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_NAVY
+                      geometry USE BXLR
+                    }
+                  ]
+                }
+                Pose {
+                  translation 0.191 0 0
+                  children [
+                    Shape {
+                      appearance USE APP_NAVY
+                      geometry USE BXLR
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+        Pose {
+          translation -3.14 0 1.92
+          children [
+            USE CUBE_NAVY
+          ]
+        }
+        Pose {
+          translation -3.14 0 2.34
+          children [
+            USE CUBE_NAVY
+          ]
+        }
+      ]
+      name "BookshelfCubes"
+      boundingObject Group {
+        children [
+          Pose {
+            translation -4.4 0 0.2
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -3.98 0 0.2
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -4.4 0 0.62
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -3.98 0 0.62
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -3.56 0 0.2
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -3.56 0 0.62
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -3.98 0 1.04
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -3.56 0 1.04
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -4.82 0 1.9
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -4.4 0 2.32
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -3.14 0 1.5
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -3.14 0 1.92
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+          Pose {
+            translation -3.14 0 2.34
+            children [
+              Box {
+                size 0.4 0.4 0.4
+              }
+            ]
+          }
+        ]
+      }
+    }
+    Solid {
+      translation -8.31 1.07 1.5
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.99 0.93 0.85
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.25 0.4 3
+          }
+        }
+      ]
+      name "Pillar"
+      boundingObject Box {
+        size 0.4 0.6 3
+      }
+    }
+    Solid {
+      translation -0.310883 1.08 1.5
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.91 0.95 0.9
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.25 0.4 3
+          }
+        }
+      ]
+      name "Pillar(1)"
+      boundingObject Box {
+        size 0.4 0.6 3
+      }
+    }
+    Solid {
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "textures/laminate_floor/laminate_floor_03_diff_2k.jpg"
+              ]
+            }
+            roughnessMap ImageTexture {
+              url [
+                "textures/laminate_floor/laminate_floor_03_rough_2k.jpg"
+              ]
+            }
+            normalMap ImageTexture {
+              url [
+                "textures/laminate_floor/laminate_floor_03_nor_dx_2k.jpg"
+              ]
+            }
+            occlusionMap ImageTexture {
+              url [
+                "textures/laminate_floor/laminate_floor_03_ao_2k.jpg"
+              ]
+            }
+            name "LaminateFloor"
+          }
+          geometry Mesh {
+            url [
+              "meshes/floor_threerooms.dae"
+            ]
+          }
+        }
+      ]
+      name "Floor"
+      boundingObject Mesh {
+        url [
+          "meshes/floor_threerooms.dae"
+        ]
+      }
+    }
+    PortraitPainting {
+      translation -8.32371 11.8382 1.925
+    }
+    DEF CLOSET_0 Cabinet {
+      translation -7.38 7.29 0
+      rotation 0 0 1 1.5708
+      name "wardrobe"
+      depth 0.58
+      rowsHeights [
+        0.22, 0.22, 0.4, 1.1
+      ]
+      columnsWidths [
+        0.8, 0.8
+      ]
+      layout [
+        "Drawer (1, 1, 1, 1, 2)"
+        "Drawer (2, 1, 1, 1, 2)"
+        "Drawer (1, 2, 1, 1, 2)"
+        "Drawer (2, 2, 1, 1, 2)"
+        "RightSidedDoor (1, 3, 1, 2, 3)"
+        "LeftSidedDoor (2, 3, 1, 2, 3)"
+        "Shelf (1, 2, 2, 0)"
+        "Shelf (1, 3, 2, 0)"
+        "Shelf (1, 4, 1, 0)"
+        "Shelf (1, 1, 0, 4)"
+      ]
+      handle CabinetHandle {
+        handleLength 0.16
+        handleRadius 0.007
+        handleColor 0.15 0.15 0.15
+      }
+      primaryAppearance PaintedWood {
+        colorOverride 0.93 0.92 0.89
+      }
+      secondaryAppearance VarnishedPine {
+      }
+    }
+    PhotoFrame {
+      translation -6.22 13.2 0.68
+      rotation 0 0 1 -1.5707953071795862
+    }
+    DEF CHAIR_0 Chair {
+      translation -6.90769 1.43326 0
+      rotation 0 0 1 1.0472
+      color 1 1 0.1
+    }
+    DEF CHAIR_4 Chair {
+      translation -2.17431 12.3466 -9.41469e-14
+      rotation 0 0 1 -3.1415853071795863
+      name "chair(4)"
+      color 1 1 0.1
+    }
+    DEF CHAIR_1 Chair {
+      translation -1.35 6.2 0
+      name "chair(1)"
+      color 1 0.3 1
+    }
+    DEF CHAIR_3 Chair {
+      translation -7.9723 9.503 0.04
+      rotation 0 0 1 1.38733e-06
+      name "chair(3)"
+      color 1 0.3 1
+    }
+    DEF CHAIR_5 Chair {
+      translation 0.583174 7.61401 0.04
+      rotation 0 0 -1 -1.5708053071795867
+      name "chair(5)"
+      color 1 0.3 1
+    }
+    DEF CHAIR_2 Chair {
+      translation -6.12235 1.90409 -0.3
+      rotation 0 0 1 -2.8797953071795863
+      name "chair(2)"
+      color 1 0.3 1
+    }
+    Solid {
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.99 0.93 0.85
+            roughness 1
+            metalness 0
+            normalMap ImageTexture {
+              url [
+                "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+              ]
+            }
+            normalMapFactor 0.7
+            occlusionMapStrength 0
+            emissiveIntensity 0
+            name "WallWest"
+          }
+          geometry Mesh {
+            url [
+              "meshes/wall_west.dae"
+            ]
+          }
+        }
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.91 0.95 0.9
+            roughness 1
+            metalness 0
+            normalMap ImageTexture {
+              url [
+                "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+              ]
+            }
+            normalMapFactor 0.7
+            occlusionMapStrength 0
+            emissiveIntensity 0
+            name "WallEast"
+          }
+          geometry Mesh {
+            url [
+              "meshes/wall_east.dae"
+            ]
+          }
+        }
+      ]
+      name "Wall"
+      boundingObject Mesh {
+        url [
+          "meshes/wall.dae"
+        ]
+      }
+      locked TRUE
+    }
+    Solid {
+      children [
+        Pose {
+          translation -3.725 0.8 1.5
+          children [
+            Shape {
+              appearance Appearance {
+                material Material {
+                  diffuseColor 0.62 0.79 0.85
+                  specularColor 0.9 0.95 1
+                  transparency 0.78
+                }
+              }
+              geometry Box {
+                size 0.99 0.02 3
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -4.77 0.8 1.5
+          children [
+            Shape {
+              appearance Appearance {
+                material Material {
+                  diffuseColor 0.62 0.79 0.85
+                  specularColor 0.9 0.95 1
+                  transparency 0.78
+                }
+              }
+              geometry Box {
+                size 0.88 0.02 3
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -4.257 0.8 1.5
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.96 0.96 0.96
+                roughness 0.35
+                metalness 0.85
+              }
+              geometry Box {
+                size 0.06 0.14 3
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -3.725 0.8 1
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.96 0.96 0.96
+                roughness 0.35
+                metalness 0.85
+              }
+              geometry Box {
+                size 0.99 0.05 0.06
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -3.725 0.8 2
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.96 0.96 0.96
+                roughness 0.35
+                metalness 0.85
+              }
+              geometry Box {
+                size 0.99 0.05 0.06
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -4.77 0.8 1
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.96 0.96 0.96
+                roughness 0.35
+                metalness 0.85
+              }
+              geometry Box {
+                size 0.88 0.05 0.06
+              }
+            }
+          ]
+        }
+        Pose {
+          translation -4.77 0.8 2
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.96 0.96 0.96
+                roughness 0.35
+                metalness 0.85
+              }
+              geometry Box {
+                size 0.88 0.05 0.06
+              }
+            }
+          ]
+        }
+      ]
+      name "GlassBay"
+      locked TRUE
+    }
+  ]
+}
+Solid {
+  translation -4.3 6.7 -0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.34 0.35 0.33
+        roughness 1
+        metalness 0
+      }
+      geometry Plane {
+        size 80 80
+      }
+    }
+  ]
+  name "Ground"
+  boundingObject Plane {
+    size 80 80
+  }
+  locked TRUE
+}
+DEF BED_1 Bed {
+  translation -5.18246 12.3911 7.49623e-13
+  rotation 0 0 1 -1.5707953071795862
+  name "bed(1)"
+}
+DEF NIGHTSTAND_L Solid {
+  translation -6.3615 13.216 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/painted_wooden_nightstand/painted_wooden_nightstand_diff_2k.jpg"
+          ]
+        }
+        roughnessMap ImageTexture {
+          url [
+            "textures/painted_wooden_nightstand/painted_wooden_nightstand_rough_2k.jpg"
+          ]
+        }
+        metalness 0
+        normalMap ImageTexture {
+          url [
+            "textures/painted_wooden_nightstand/painted_wooden_nightstand_nor_gl_2k.jpg"
+          ]
+        }
+        occlusionMap ImageTexture {
+          url [
+            "textures/painted_wooden_nightstand/painted_wooden_nightstand_ao_2k.jpg"
+          ]
+        }
+      }
+      geometry Mesh {
+        url [
+          "meshes/painted_wooden_nightstand.obj"
+        ]
+      }
+    }
+  ]
+  name "nightstand_bed1_left"
+  boundingObject Mesh {
+    url [
+      "meshes/painted_wooden_nightstand.obj"
+    ]
+  }
+}
+DEF NIGHTSTAND_R Solid {
+  translation -4.0035 13.216 0
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/painted_wooden_nightstand/painted_wooden_nightstand_diff_2k.jpg"
+          ]
+        }
+        roughnessMap ImageTexture {
+          url [
+            "textures/painted_wooden_nightstand/painted_wooden_nightstand_rough_2k.jpg"
+          ]
+        }
+        metalness 0
+        normalMap ImageTexture {
+          url [
+            "textures/painted_wooden_nightstand/painted_wooden_nightstand_nor_gl_2k.jpg"
+          ]
+        }
+        occlusionMap ImageTexture {
+          url [
+            "textures/painted_wooden_nightstand/painted_wooden_nightstand_ao_2k.jpg"
+          ]
+        }
+      }
+      geometry Mesh {
+        url [
+          "meshes/painted_wooden_nightstand.obj"
+        ]
+      }
+    }
+  ]
+  name "nightstand_bed1_right"
+  boundingObject Mesh {
+    url [
+      "meshes/painted_wooden_nightstand.obj"
+    ]
+  }
+}
+Wall {
+  translation 0.11232 13.5799 -3.55271e-14
+  rotation 0 0 1 1.5708
+  name "wall(1)"
+  size 0.2 3.5 3
+}
+Wall {
+  translation 0.87232 7.1799 -3.55271e-14
+  rotation 0 0 1 1.5708
+  name "wall(2)"
+  size 0.2 2 3
+}
+Wall {
+  translation -3.005 9.25 0
+  name "Room2WallSouthEast"
+  size 2.47 0.2 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -5.02 13.58 0
+  name "Room2WallNorth"
+  size 7 0.2 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -8.49 10.32 0
+  name "Room2WallWest"
+  size 0.2 6.5 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -1.715 9.76 0
+  name "Room2WallEastSouth"
+  size 0.2 1.02 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -1.715 10.76 2.1
+  name "Room2WallEastSouth(1)"
+  size 0.2 1.2 0.9
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+Wall {
+  translation -1.715 12.36 0
+  name "Room2WallEastNorth"
+  size 0.2 2.2 3
+  appearance PBRAppearance {
+    baseColor 0.87 0.89 0.92
+    roughness 1
+    metalness 0
+    normalMap ImageTexture {
+      url [
+        "textures/pared/beige_wall_001_nor_dx_2k.jpg"
+      ]
+    }
+    normalMapFactor 0.7
+    occlusionMapStrength 0
+    emissiveIntensity 0
+  }
+}
+DEF DOOR_2 Door {
+  hidden translation_4 0.5750000043287793 -0.3760000207620541 9.525491506678918e-12
+  hidden rotation_4 0 0 -1 1.570796486863804
+  translation -1.705 10.77 0
+  rotation 0 0 1 3.14159
+  name "Door(2)"
+  size 0.1 1 2.1
+  position -1.5708746938022742
+  frameHeight 2.1
+  doorAppearance PBRAppearance {
+    baseColor 0.532 0.747 0.481
+    roughness 0.8
+    metalness 0
+  }
+}
+Group {
+  children [
+    Solid {
+      translation -4.77 11.48 3
+      rotation 1 0 0 3.14159
+      children [
+        Shape {
+          appearance PBRAppearance {
+            roughness 1
+            metalness 0
+          }
+          geometry Plane {
+            size 6 4
+          }
+        }
+      ]
+      name "Room2Ceiling"
+      locked TRUE
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.17 9.88 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.17 11.48 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -7.17 13.08 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -5.57 9.88 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -5.57 11.48 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -5.57 13.08 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.97 9.88 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.97 11.48 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -3.97 13.08 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -2.37 9.88 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -2.37 11.48 2.9
+      radius 18
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 3.2
+      location -2.37 13.08 2.9
+      radius 18
+    }
+  ]
+}
+DEF shadow Shadow {
+  hidden position_0_0 30457.029221888057
+  hidden position_0_1 29638.835676404597
+  hidden position_0_2 -62425.12086665741
+  hidden position2_0_2 4.515384464961667
+  hidden position3_0_2 896.6869797026686
+  hidden position_0_3 -61998.86116446699
+  hidden position2_0_3 -4.740056059885518
+  hidden position3_0_3 402.8939855292558
+  hidden linearVelocity_0 3.236512952788334e-14 2.2090438231214857e-14 2.6193447411060335e-15
+  hidden angularVelocity_0 7.108767096773888e-14 -4.3764242404435816e-14 6.064605095029514e-15
+  hidden rotation_9 0.6838916456055109 -0.6838941576844053 -0.2541279169161153 3.6393108440688424
+  hidden rotation_10 0.4482596144888516 -0.4482612610413764 -0.7733855182688003 4.458190343435048
+  hidden rotation_11 -0.16498514401379535 0.9858167664529226 -0.030744190265006632 4.73179132116625
+  hidden rotation_12 -0.6413116253799759 0.45186455616904253 -0.6201111368381055 2.2981188220330138
+  translation -6.317735730941684 3.6859525084523264 0.030549833655758626
+  rotation 9.758056368958805e-09 -2.731376302908705e-09 1 2.595726179276221
+}
+Solid {
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/rejiband/wiremesh.png"
+          ]
+        }
+        roughness 0.45
+        metalness 0.8
+      }
+      geometry Mesh {
+        url [
+          "meshes/cable_tray.dae"
+        ]
+      }
+    }
+  ]
+  name "CableTray"
+  locked TRUE
+}
+DEF bottle BeerBottle {
+  translation 0.438 -0.575 -0.009539239999999963
+  rotation -1.2926092519218259e-14 -1.0551868206726093e-14 1 0.0021139330904792644
+  name "bottle"
+}
+Wall {
+  translation 1.79 10.34 0
+  size 0.2 6.5 3
+}
+DEF BATHTUB_0 Bathtube {
+  translation 1.205 12.51 0
+}
+DEF TOILET_1 Toilet {
+  translation -0.54448 12.8652 0
+  rotation 0 0 1 -1.5707953071795862
+}
+Solid {
+  translation 1.4365 9.709 0
+  rotation 0 0 1 -1.5708
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/vanity_white/vanity_white_diff.jpg"
+          ]
+        }
+        roughness 0.5
+        metalness 0
+      }
+      geometry Mesh {
+        url [
+          "meshes/vanity_white.obj"
+        ]
+      }
+    }
+  ]
+  name "vanity"
+  boundingObject Pose {
+    translation 0 0 0.43
+    children [
+      Box {
+        size 1.211 0.497 0.86
+      }
+    ]
+  }
+}
+Solid {
+  translation 1.68 9.709 1.45
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.6
+        metalness 0
+      }
+      geometry Box {
+        size 0.02 0.94 0.84
+      }
+    }
+    Pose {
+      translation -0.011 0 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+          }
+          geometry Box {
+            size 0.004 0.9 0.8
+          }
+        }
+      ]
+    }
+  ]
+  name "mirror"
+  boundingObject Box {
+    size 0.04 1.5 0.84
+  }
+}
+DEF SOFA_0 Sofa {
+  translation -3.52838 1.82975 0
+  name "living_sofa"
+  color 0.45 0.5 0.6
+}
+DEF ARMCHAIR_0 Armchair {
+  translation -2.48949 3.50519 0
+  rotation 0 0 1 -0.9707953071795865
+  name "living_armchair"
+  color 0.45 0.5 0.6
+}
+DEF TV_STAND_0 Table {
+  translation -0.5 2 0
+  name "tv_stand"
+  size 0.45 1.4 0.45
+  feetSize 0.06 0.06
+  frameThickness 0.04
+}
+DEF TV_0 Solid {
+  translation -0.55 2 0.45
+  children [
+    Pose {
+      translation 0 0 0.01
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.03 0.03 0.03
+            roughness 0.35
+            metalness 0.2
+          }
+          geometry Box {
+            size 0.28 0.5 0.02
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.02 0 0.08
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.03 0.03 0.03
+            roughness 0.35
+            metalness 0.2
+          }
+          geometry Box {
+            size 0.05 0.1 0.12
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.72
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.03 0.03 0.03
+            roughness 0.35
+            metalness 0.2
+          }
+          geometry Box {
+            size 0.08 2 1.2
+          }
+        }
+      ]
+    }
+    Shape {
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/tv/tv_screen.png"
+          ]
+        }
+        roughness 0.15
+        metalness 0
+        emissiveColorMap ImageTexture {
+          url [
+            "textures/tv/tv_screen.png"
+          ]
+        }
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            -0.041 0.95 0.17
+            -0.041 -0.95 0.17
+            -0.041 -0.95 1.27
+            -0.041 0.95 1.27
+          ]
+        }
+        texCoord TextureCoordinate {
+          point [
+            0 0
+            1 0
+            1 1
+            0 1
+          ]
+        }
+        coordIndex [
+          0, 1, 2, 3, -1
+        ]
+        texCoordIndex [
+          0, 1, 2, 3, -1
+        ]
+      }
+    }
+  ]
+  name "living_tv"
+  boundingObject Pose {
+    translation 0 0 0.66
+    children [
+      Box {
+        size 0.08 2 1.32
+      }
+    ]
+  }
+}
+DEF DESK_0 Table {
+  translation -0.65 6.2 0
+  name "studio_desk"
+  size 0.8 1.4 0.74
+  feetSize 0.06 0.06
+}
+DEF MONITOR_0 Monitor {
+  translation -0.5 6.2 0.745
+  rotation 0 0 1 3.14159
+  name "studio_monitor"
+  scale 1.5
+}
+DEF SINK_0 Solid {
+  translation 1.4 9.709 0.86
+  children [
+    Pose {
+      translation 0 0 0.01
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.97 0.97
+            roughness 0.15
+            metalness 0
+          }
+          geometry Box {
+            size 0.34 0.5 0.02
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.16 0 0.07
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.97 0.97
+            roughness 0.15
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.5 0.14
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.16 0 0.07
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.97 0.97
+            roughness 0.15
+            metalness 0
+          }
+          geometry Box {
+            size 0.02 0.5 0.14
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.24 0.07
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.97 0.97
+            roughness 0.15
+            metalness 0
+          }
+          geometry Box {
+            size 0.34 0.02 0.14
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.24 0.07
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.97 0.97
+            roughness 0.15
+            metalness 0
+          }
+          geometry Box {
+            size 0.34 0.02 0.14
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.021
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.025
+          }
+        }
+      ]
+    }
+  ]
+  name "bathroom_sink"
+  boundingObject Pose {
+    translation 0 0 0.07
+    children [
+      Box {
+        size 0.34 0.5 0.14
+      }
+    ]
+  }
+}
+DEF FAUCET_0 Solid {
+  translation 1.62 9.709 0.86
+  children [
+    Pose {
+      translation 0 0 0.01
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.035
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.14
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.26
+            radius 0.016
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.08 0 0.255
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.16
+            radius 0.013
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.155 0 0.235
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.04
+            radius 0.013
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.045 0.27
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Box {
+            size 0.015 0.08 0.015
+          }
+        }
+      ]
+    }
+  ]
+  name "bathroom_faucet"
+  boundingObject Pose {
+    translation 0 0 0.14
+    children [
+      Cylinder {
+        height 0.28
+        radius 0.03
+      }
+    ]
+  }
+}
+DEF TOWELBAR_SINK Solid {
+  translation 1.69 10.75 1
+  children [
+    Pose {
+      translation -0.04 0.20500000000000002 0
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.01
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.04 -0.20500000000000002 0
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.01
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.08 0 0
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.45
+            radius 0.011
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.065 0 -0.19
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.75 0.85
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.33 0.4
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.095 0 -0.19
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.75 0.85
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.33 0.4
+          }
+        }
+      ]
+    }
+  ]
+  name "towel_bar_sink"
+  boundingObject Pose {
+    translation -0.06 0 -0.17
+    children [
+      Box {
+        size 0.06 0.45 0.44
+      }
+    ]
+  }
+}
+DEF TOWELBAR_BATH Solid {
+  translation 0.25 13.48 1.25
+  rotation 0 0 1 1.5708
+  children [
+    Pose {
+      translation -0.04 0.27999999999999997 0
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.01
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.04 -0.27999999999999997 0
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.01
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.08 0 0
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.6
+            radius 0.011
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.065 0 -0.265
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.92
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.48 0.55
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.095 0 -0.265
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.95 0.92
+            roughness 1
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.48 0.55
+          }
+        }
+      ]
+    }
+  ]
+  name "towel_bar_bathtub"
+  boundingObject Pose {
+    translation -0.06 0 -0.245
+    children [
+      Box {
+        size 0.06 0.6 0.59
+      }
+    ]
+  }
+}
+DEF PAPER_HOLDER_0 Solid {
+  translation -1.05 13.48 0.72
+  children [
+    Pose {
+      translation 0 -0.01 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Box {
+            size 0.06 0.02 0.06
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.06 0
+      rotation 1 0 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.09
+            radius 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.075 -0.08 0
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.12
+          }
+          geometry Cylinder {
+            height 0.15
+            radius 0.006
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.075 -0.08 0
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            roughness 1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.11
+            radius 0.055
+          }
+        }
+      ]
+    }
+  ]
+  name "toilet_paper_holder"
+  boundingObject Pose {
+    translation 0.075 -0.08 0
+    rotation 0 1 0 1.5708
+    children [
+      Cylinder {
+        height 0.11
+        radius 0.055
+      }
+    ]
+  }
+}
+DEF PLANT_BATH PottedTree {
+  translation 1.50575 7.67728 0
+  name "plant_bathroom"
+}
+DEF PLANT_BED PottedTree {
+  translation -8.2 13.29 0
+  name "plant_bedroom"
+}
+DEF NIGHTLAMP_L Solid {
+  translation -6.47 13.3 0.616
+  children [
+    Pose {
+      translation 0 0 0.01
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.78 0.62 0.35
+            roughness 0.25
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.075
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.82 0.78 0.7
+            roughness 0.25
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.2
+            radius 0.06
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.26
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.78 0.62 0.35
+            roughness 0.25
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.31
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.95 0.85
+            metalness 0
+            emissiveColor 1 0.9 0.7
+            emissiveIntensity 3
+          }
+          geometry Sphere {
+            radius 0.03
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.36
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.96 0.92 0.84
+            roughness 1
+            metalness 0
+            emissiveColor 1 0.86 0.62
+            emissiveIntensity 0.7
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.2
+            radius 0.13
+            top FALSE
+          }
+        }
+      ]
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.86 0.65
+      intensity 0.6
+      location 0 0 0.31
+      radius 3
+    }
+  ]
+  name "night_lamp_left"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.12
+        children [
+          Cylinder {
+            height 0.24
+            radius 0.075
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.36
+        children [
+          Cylinder {
+            height 0.2
+            radius 0.13
+          }
+        ]
+      }
+    ]
+  }
+}
+DEF NIGHTLAMP_R Solid {
+  translation -3.89 13.3 0.616
+  children [
+    Pose {
+      translation 0 0 0.01
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.78 0.62 0.35
+            roughness 0.25
+          }
+          geometry Cylinder {
+            height 0.02
+            radius 0.075
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.82 0.78 0.7
+            roughness 0.25
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.2
+            radius 0.06
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.26
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.78 0.62 0.35
+            roughness 0.25
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.31
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.95 0.85
+            metalness 0
+            emissiveColor 1 0.9 0.7
+            emissiveIntensity 3
+          }
+          geometry Sphere {
+            radius 0.03
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.36
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.96 0.92 0.84
+            roughness 1
+            metalness 0
+            emissiveColor 1 0.86 0.62
+            emissiveIntensity 0.7
+          }
+          geometry Cylinder {
+            bottom FALSE
+            height 0.2
+            radius 0.13
+            top FALSE
+          }
+        }
+      ]
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.86 0.65
+      intensity 0.6
+      location 0 0 0.31
+      radius 3
+    }
+  ]
+  name "night_lamp_right"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.12
+        children [
+          Cylinder {
+            height 0.24
+            radius 0.075
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.36
+        children [
+          Cylinder {
+            height 0.2
+            radius 0.13
+          }
+        ]
+      }
+    ]
+  }
+}
+DEF PLATE_A Plate {
+  translation -6.8159 1.6139 0.741
+  rotation 0 0 1 1.1005
+  name "plate_a"
+}
+DEF FORK_A Fork {
+  translation -6.9540 1.6841 0.742
+  rotation 0 0 1 1.1005
+  name "fork_a"
+}
+DEF KNIFE_A Knife {
+  translation -6.6822 1.5459 0.748
+  rotation 0 0 1 1.1005
+  name "knife_a"
+}
+DEF SPOON_A Spoon {
+  translation -6.6510 1.5301 0.742
+  rotation 0 0 1 1.1005
+  name "spoon_a"
+}
+DEF WINEGLASS_A Wineglass {
+  translation -6.6142 1.6796 0.741
+  name "wineglass_a"
+}
+DEF PLATE_B Plate {
+  translation -6.3949 1.8887 0.741
+  rotation 0 0 1 -3.0853
+  name "plate_b"
+}
+DEF FORK_B Fork {
+  translation -6.3862 1.7340 0.742
+  rotation 0 0 1 -3.0853
+  name "fork_b"
+}
+DEF KNIFE_B Knife {
+  translation -6.4034 2.0385 0.748
+  rotation 0 0 1 -3.0853
+  name "knife_b"
+}
+DEF SPOON_B Spoon {
+  translation -6.4053 2.0734 0.742
+  rotation 0 0 1 -3.0853
+  name "spoon_b"
+}
+DEF WINEGLASS_B Wineglass {
+  translation -6.5531 2.0301 0.741
+  name "wineglass_b"
+}
+DEF BOTTLE_WATER WaterBottle {
+  translation -6.9698 1.9651 0.741
+  name "bottle_water"
+}
+DEF BOTTLE_BEER BeerBottle {
+  translation -6.9436 2.1503 0.741
+  name "bottle_beer"
+}
+DEF GLASS_0 Glass {
+  translation -6.8899 1.8287 0.741
+  name "glass_0"
+}
+DEF DISH_SERVING Plate {
+  translation -6.7115 2.1812 0.741
+  name "dish_serving"
+  radius 0.14
+  height 0.03
+}
+DEF CUP_A Solid {
+  translation -6.4751 1.6045 0.741
+  rotation 0 0 1 0.5
+  name "cup_a"
+  children [
+    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
+    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
+    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
+    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
+    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+  ]
+  boundingObject Group { children [
+    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
+    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
+  ] }
+}
+DEF CUP_B Solid {
+  translation -6.6845 1.8724 0.741
+  rotation 0 0 1 2.0
+  name "cup_b"
+  children [
+    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
+    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
+    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
+    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
+    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+  ]
+  boundingObject Group { children [
+    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
+    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
+  ] }
+}
+DEF CHARGER_0 Solid {
+  translation -0.22 4.95 0
+  name "charging_station"
+  children [
+    Pose { translation -0.06 0 0.175 children [ Shape { appearance PBRAppearance { baseColor 0.18 0.19 0.21 roughness 0.4 metalness 0 } geometry Box { size 0.12 0.6 0.35 } } ] }
+    Pose { translation -0.121 0 0.2 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.86 0.88 roughness 0.3 metalness 0 } geometry Box { size 0.002 0.5 0.24 } } ] }
+    Pose { translation -0.127 0.12 0.12 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.55 0.3 roughness 0.2 metalness 1 } geometry Box { size 0.012 0.06 0.03 } } ] }
+    Pose { translation -0.127 -0.12 0.12 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.55 0.3 roughness 0.2 metalness 1 } geometry Box { size 0.012 0.06 0.03 } } ] }
+    Pose { translation -0.123 0 0.29 children [ Shape { appearance PBRAppearance { baseColor 0.1 1 0.2 metalness 0 emissiveColor 0.1 1 0.2 emissiveIntensity 4 } geometry Box { size 0.004 0.1 0.015 } } ] }
+    Pose { translation -0.345 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.31 0.33 roughness 0.8 metalness 0 } geometry Box { size 0.45 0.6 0.01 } } ] }
+    Pose { translation -0.345 0 0.0105 children [ Shape { appearance PBRAppearance { baseColor 1 0.8 0.05 roughness 0.6 metalness 0 } geometry Box { size 0.43 0.03 0.001 } } ] }
+    Pose { translation -0.345 0.285 0.0105 children [ Shape { appearance PBRAppearance { baseColor 1 0.8 0.05 roughness 0.6 metalness 0 } geometry Box { size 0.43 0.02 0.001 } } ] }
+    Pose { translation -0.345 -0.285 0.0105 children [ Shape { appearance PBRAppearance { baseColor 1 0.8 0.05 roughness 0.6 metalness 0 } geometry Box { size 0.43 0.02 0.001 } } ] }
+    Pose { translation -0.015 0 0.725 children [ Shape { appearance PBRAppearance { baseColor 0.18 0.19 0.21 roughness 0.4 metalness 0 } geometry Box { size 0.03 0.3 0.75 } } ] }
+    DEF CHARGER_0_TAG Shape {
+      # AprilTag tag36h11 id 0. Quad 0.20 m; black square 0.15 m (edge-to-edge of the black border), centred 0.85 m above the floor,
+      # facing -x (into the room). u runs to the viewer's right (-y) so the image is not mirrored.
+      appearance PBRAppearance {
+        baseColorMap ImageTexture {
+          url [
+            "textures/apriltag/tag36h11_id00.png"
+          ]
+          filtering 0
+        }
+        roughness 1
+        metalness 0
+      }
+      geometry IndexedFaceSet {
+        coord Coordinate {
+          point [
+            -0.0315 0.1 0.75, -0.0315 -0.1 0.75, -0.0315 -0.1 0.95, -0.0315 0.1 0.95
+          ]
+        }
+        texCoord TextureCoordinate {
+          point [
+            0 0, 1 0, 1 1, 0 1
+          ]
+        }
+        coordIndex [
+          0, 1, 2, 3, -1
+        ]
+        texCoordIndex [
+          0, 1, 2, 3, -1
+        ]
+      }
+    }
+  ]
+  boundingObject Group {
+    children [
+      Pose { translation -0.06 0 0.175 children [ Box { size 0.12 0.6 0.35 } ] }
+      Pose { translation -0.015 0 0.725 children [ Box { size 0.03 0.3 0.75 } ] }
+    ]
+  }
+}
+DEF KEYBOARD_0 Keyboard {
+  translation -0.8 6.2 0.741
+  rotation 0 0 1 3.14159
+  name "studio_keyboard"
+}
+DEF CUP_STUDIO Solid {
+  translation -0.8 5.8 0.74
+  rotation 0 0 1 3.6
+  name "cup_studio"
+  children [
+    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
+    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
+    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
+    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
+    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+  ]
+  boundingObject Group { children [
+    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
+    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
+  ] }
+}
+DEF CT_PLATE_0 Plate {
+  translation -8.18 5.55 0.761
+  name "ct_plate_0"
+}
+DEF CT_PLATE_1 Plate {
+  translation -8.18 5.55 0.773
+  name "ct_plate_1"
+}
+DEF CT_CUP_0 Solid {
+  translation -8.26 5.95 0.76
+  rotation 0 0 1 2.4
+  name "ct_cup_0"
+  children [
+    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
+    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
+    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
+    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
+    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+  ]
+  boundingObject Group { children [
+    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
+    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
+  ] }
+}
+DEF CT_CUP_1 Solid {
+  translation -8.1 6.08 0.76
+  rotation 0 0 1 0.9
+  name "ct_cup_1"
+  children [
+    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
+    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
+    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
+    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
+    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+  ]
+  boundingObject Group { children [
+    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
+    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
+  ] }
+}
+DEF CT_GLASS_0 Glass {
+  translation -8.28 6.35 0.761
+  name "ct_glass_0"
+}
+DEF CT_GLASS_1 Glass {
+  translation -8.16 6.42 0.761
+  name "ct_glass_1"
+}
+DEF CT_FORK_0 Fork {
+  translation -8.05 5.3 0.762
+  rotation 0 0 1 1.5708
+  name "ct_fork_0"
+}
+DEF CT_KNIFE_0 Knife {
+  translation -8.01 5.3 0.767
+  rotation 0 0 1 1.5708
+  name "ct_knife_0"
+}
+DEF CT_BOTTLE_WATER WaterBottle {
+  translation -7.76 6.85 0.881
+  name "ct_bottle_water"
+}
+DEF CT_BOTTLE_BEER_0 BeerBottle {
+  translation -7.62 6.88 0.881
+  name "ct_bottle_beer_0"
+}
+DEF CT_BOTTLE_BEER_1 BeerBottle {
+  translation -7.54 6.8 0.881
+  name "ct_bottle_beer_1"
+}
+DEF CT_WINEGLASS_0 Wineglass {
+  translation -7.3 6.62 0.881
+  name "ct_wineglass_0"
+}
+DEF CT_WINEGLASS_1 Wineglass {
+  translation -7.17 6.7 0.881
+  name "ct_wineglass_1"
+}
+DEF CT_FORK_1 Fork {
+  translation -6.98 6.6 0.882
+  rotation 0 0 1 1.5708
+  name "ct_fork_1"
+}
+DEF CT_KNIFE_1 Knife {
+  translation -6.94 6.6 0.887
+  rotation 0 0 1 1.5708
+  name "ct_knife_1"
+}
+DEF CT_SPOON_0 Spoon {
+  translation -6.9 6.6 0.882
+  rotation 0 0 1 1.5708
+  name "ct_spoon_0"
+}
+DEF CT_CUP_2 Solid {
+  translation -6.7 6.76 0.88
+  rotation 0 0 1 3.6
+  name "ct_cup_2"
+  children [
+    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
+    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
+    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
+    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
+    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+  ]
+  boundingObject Group { children [
+    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
+    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
+  ] }
+}
+DEF CT_BOTTLE_BEER_2 BeerBottle {
+  translation -6.3 5.12 0.901
+  name "ct_bottle_beer_2"
+}
+DEF CT_GLASS_2 Glass {
+  translation -6.16 5.22 0.901
+  name "ct_glass_2"
+}
+DEF CT_GLASS_3 Glass {
+  translation -6.32 5.36 0.901
+  name "ct_glass_3"
+}
+DEF CT_CUP_3 Solid {
+  translation -6.22 5.75 0.9
+  rotation 0 0 1 1.2
+  name "ct_cup_3"
+  children [
+    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
+    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
+    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
+    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
+    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+  ]
+  boundingObject Group { children [
+    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
+    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
+  ] }
+}
+DEF CT_SPOON_1 Spoon {
+  translation -6.3 6.1 0.902
+  name "ct_spoon_1"
+}
+DEF CT_FORK_2 Fork {
+  translation -6.3 6.15 0.902
+  name "ct_fork_2"
+}
+DEF CT_KNIFE_2 Knife {
+  translation -6.3 6.2 0.907
+  name "ct_knife_2"
+}
