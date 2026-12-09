@@ -89,101 +89,79 @@ Group {
     PointLight {
       attenuation 0 0 1
       color 1 0.92 0.82
-      intensity 3.2
-      location -6.51 2 2.9
-      radius 18
+      intensity 11.2
+      location -5.7 3.0 2.9
+      radius 8
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 11.2
+      location -2.5 3.0 2.9
+      radius 8
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 11.2
+      location -5.7 6.4 2.9
+      radius 8
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 11.2
+      location -3.3 6.4 2.9
+      radius 8
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 9.6
+      location -6.37 10.68 2.9
+      radius 8
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 9.6
+      location -3.17 10.68 2.9
+      radius 8
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 9.6
+      location -6.37 12.28 2.9
+      radius 8
+    }
+    PointLight {
+      attenuation 0 0 1
+      color 1 0.92 0.82
+      intensity 9.6
+      location -3.17 12.28 2.9
+      radius 8
     }
     PointLight {
       attenuation 0 0 1
       color 1 0.92 0.82
       intensity 3.2
-      location -6.51 3.6 2.9
-      radius 18
+      location 1.0 10.8 2.9
+      radius 6
     }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -6.51 5.2 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -4.91 2 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -4.91 3.6 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -4.91 5.2 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -4.91 6.8 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -4.91 8.4 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -3.31 2 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -3.31 3.6 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -3.31 5.2 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -1.71 2 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -1.71 3.6 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -1.71 5.2 2.9
-      radius 18
-    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
   ]
 }
 Group {
@@ -1971,90 +1949,18 @@ Group {
       name "Room2Ceiling"
       locked TRUE
     }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -7.17 9.88 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -7.17 11.48 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -7.17 13.08 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -5.57 9.88 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -5.57 11.48 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -5.57 13.08 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -3.97 9.88 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -3.97 11.48 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -3.97 13.08 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -2.37 9.88 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -2.37 11.48 2.9
-      radius 18
-    }
-    PointLight {
-      attenuation 0 0 1
-      color 1 0.92 0.82
-      intensity 3.2
-      location -2.37 13.08 2.9
-      radius 18
-    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
   ]
 }
 DEF shadow Shadow {
@@ -2118,6 +2024,7 @@ Solid {
   rotation 0 0 1 -1.5708
   children [
     Shape {
+      castShadows FALSE
       appearance PBRAppearance {
         baseColorMap ImageTexture {
           url [
