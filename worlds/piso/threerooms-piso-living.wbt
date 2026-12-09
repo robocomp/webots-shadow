@@ -1,4 +1,4 @@
-#VRML_SIM R2025a utf8
+#VRML_SIM R2027a utf8
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
@@ -32,7 +32,7 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/tables/protos/Table.proto"
 
 WorldInfo {
-  basicTimeStep 8
+  basicTimeStep 16
   contactProperties [
     ContactProperties {
       material1 "InteriorWheelMat"
@@ -77,8 +77,8 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation -0.5694969136918782 0.5927448487480055 0.5694969794284509 2.071462014924412
-  position -2.7725477583217706 8.82066586468535 19.4422590394425
+  orientation -0.5840961499321152 0.6018871198557463 0.5445765167414353 2.1188498675943617
+  position -3.4574963710202637 8.043314535506045 19.927667786148252
   follow "shadow"
   followType "None"
 }
@@ -90,14 +90,14 @@ Group {
       attenuation 0 0 1
       color 1 0.92 0.82
       intensity 11.2
-      location -5.7 3.0 2.9
+      location -5.7 3 2.9
       radius 8
     }
     PointLight {
       attenuation 0 0 1
       color 1 0.92 0.82
       intensity 11.2
-      location -2.5 3.0 2.9
+      location -2.5 3 2.9
       radius 8
     }
     PointLight {
@@ -146,22 +146,9 @@ Group {
       attenuation 0 0 1
       color 1 0.92 0.82
       intensity 3.2
-      location 1.0 10.8 2.9
+      location 1 10.8 2.9
       radius 6
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
   ]
 }
 Group {
@@ -712,13 +699,13 @@ Group {
       }
     }
     DEF DOOR_0 Door {
-      hidden translation_4 0.5750000043280338 -0.37600002076261274 3.079314581100334e-12
-      hidden rotation_4 0 0 -1 1.570796417040855
+      hidden translation_4 0.5750038809662017 -0.37601862262181934 3.079314581100334e-12
+      hidden rotation_4 0 0 -1 1.5708355786895432
       translation -3.58277 7.22555 0
       rotation 0 0 -1 1.57
       name "Door"
       size 0.1 1 2.1
-      position -1.5708746938036633
+      position -1.5709138554523516
       frameHeight 2.1
       doorAppearance PBRAppearance {
         baseColor 0.532 0.747 0.481
@@ -727,13 +714,13 @@ Group {
       }
     }
     DEF DOOR_1 Door {
-      hidden translation_4 0.5115085896411502 -0.21792670178943047 8.934408768368485e-12
-      hidden rotation_4 0 0 -1 1.2178854430437724
+      hidden translation_4 0.5115186567399065 -0.2179428173415648 8.93418672376356e-12
+      hidden rotation_4 0 0 -1 1.217924604692924
       translation -4.76901 9.3796 0
       rotation 0 0 1 -1.5857206
       name "Door(1)"
       size 0.1 1 2.1
-      position -1.2178854430437727
+      position -1.2179246046929237
       frameHeight 2.1
       doorAppearance PBRAppearance {
         baseColor 0.532 0.747 0.481
@@ -1447,6 +1434,12 @@ Group {
       translation -8.32371 11.8382 1.925
     }
     DEF CLOSET_0 Cabinet {
+      hidden position_38_0 5.545183389767564e-06
+      hidden translation_39 -2.20698298911618e-06 -6.11899420022155e-12 0
+      hidden rotation_39 0 0 1 5.545154361245323e-06
+      hidden position_42_0 -5.545183389542406e-06
+      hidden translation_43 -2.2069829890265674e-06 6.11899420022155e-12 0
+      hidden rotation_43 0 0 -1 5.545154361245323e-06
       translation -7.38 7.29 0
       rotation 0 0 1 1.5708
       name "wardrobe"
@@ -1485,7 +1478,7 @@ Group {
       rotation 0 0 1 -1.5707953071795862
     }
     DEF CHAIR_0 Chair {
-      translation -6.6077 1.8333 0
+      translation -6.7027 1.66876 0
       rotation 0 0 1 1.0472
       color 1 1 0.1
     }
@@ -1513,7 +1506,7 @@ Group {
       color 1 0.3 1
     }
     DEF CHAIR_2 Chair {
-      translation -5.8224 2.3041 -0.3
+      translation -5.71614 2.33259 -0.3
       rotation 0 0 1 -2.8797953071795863
       name "chair(2)"
       color 1 0.3 1
@@ -1916,13 +1909,13 @@ Wall {
   }
 }
 DEF DOOR_2 Door {
-  hidden translation_4 0.5750000043287793 -0.3760000207620541 9.525491506678918e-12
-  hidden rotation_4 0 0 -1 1.570796486863804
+  hidden translation_4 0.5750038809668784 -0.3760186226209308 9.525491506678918e-12
+  hidden rotation_4 0 0 -1 1.5708356485117978
   translation -1.705 10.77 0
   rotation 0 0 1 3.14159
   name "Door(2)"
   size 0.1 1 2.1
-  position -1.5708746938022742
+  position -1.570913855450268
   frameHeight 2.1
   doorAppearance PBRAppearance {
     baseColor 0.532 0.747 0.481
@@ -1949,37 +1942,33 @@ Group {
       name "Room2Ceiling"
       locked TRUE
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
   ]
 }
 DEF shadow Shadow {
-  hidden position_0_0 30457.029221888057
-  hidden position_0_1 29638.835676404597
-  hidden position_0_2 -62425.12086665741
-  hidden position2_0_2 4.515384464961667
+  hidden position_0_0 30457.02922188809
+  hidden position_0_1 29638.83567640459
+  hidden position_0_2 -62425.12086665798
+  hidden position2_0_2 4.5153844640217216
   hidden position3_0_2 896.6869797026686
-  hidden position_0_3 -61998.86116446699
-  hidden position2_0_3 -4.740056059885518
+  hidden position_0_3 -61998.861164467555
+  hidden position2_0_3 -4.74005606084375
   hidden position3_0_3 402.8939855292558
-  hidden linearVelocity_0 3.236512952788334e-14 2.2090438231214857e-14 2.6193447411060335e-15
-  hidden angularVelocity_0 7.108767096773888e-14 -4.3764242404435816e-14 6.064605095029514e-15
-  hidden rotation_9 0.6838916456055109 -0.6838941576844053 -0.2541279169161153 3.6393108440688424
-  hidden rotation_10 0.4482596144888516 -0.4482612610413764 -0.7733855182688003 4.458190343435048
-  hidden rotation_11 -0.16498514401379535 0.9858167664529226 -0.030744190265006632 4.73179132116625
-  hidden rotation_12 -0.6413116253799759 0.45186455616904253 -0.6201111368381055 2.2981188220330138
-  translation -6.317735730941684 3.6859525084523264 0.030549833655758626
-  rotation 9.758056368958805e-09 -2.731376302908705e-09 1 2.595726179276221
+  hidden linearVelocity_0 -9.619404701158702e-15 -5.989412363951901e-15 9.204086381942034e-15
+  hidden angularVelocity_0 1.7807624091699164e-13 -1.0778318616010119e-13 8.688256527687955e-15
+  hidden rotation_9 0.6838916456077253 -0.6838941576866199 -0.2541279169041963 3.6393108440464506
+  hidden linearVelocity_9 -1.0520510013193177e-14 -1.792739703371408e-14 9.433708992004037e-15
+  hidden angularVelocity_9 1.77464445223125e-13 -1.0863962363821363e-13 1.0755513799558015e-14
+  hidden rotation_10 0.4482596144866034 -0.4482612610391283 -0.7733855182714067 4.458190343438309
+  hidden linearVelocity_10 -1.1162732551794034e-14 -1.737573102066192e-14 8.695902830233138e-15
+  hidden angularVelocity_10 1.7615508991005235e-13 -1.0904060436147384e-13 1.0056761839060526e-14
+  hidden rotation_11 -0.16498514420032734 0.9858167663982901 -0.03074419101580641 4.731791321327376
+  hidden linearVelocity_11 -1.3921326873897279e-14 -4.919606314919855e-15 -2.845723656719201e-14
+  hidden angularVelocity_11 1.4017064745080067e-13 -3.963393820607961e-13 -4.990440087867842e-27
+  hidden rotation_12 -0.6413116258010181 0.45186455599687114 -0.620111136528127 2.2981188225140112
+  hidden linearVelocity_12 -5.53467863095932e-15 -3.2887451088305797e-15 4.7428727611986686e-14
+  hidden angularVelocity_12 9.352064939883033e-14 -1.575719849388232e-13 1.996404365569412e-27
+  translation -6.317735731274746 3.68595250865463 0.02809966731214272
+  rotation 3.8235062305644616e-09 -1.0702082439291954e-09 0.9999999999999999 2.5957261792762156
 }
 Solid {
   children [
@@ -2005,7 +1994,7 @@ Solid {
 }
 DEF bottle BeerBottle {
   translation 0.438 -0.575 -0.009539239999999963
-  rotation -1.2926092519218259e-14 -1.0551868206726093e-14 1 0.0021139330904792644
+  rotation -9.230853968812824e-15 -9.4190466400734e-15 1 0.002113933090479267
   name "bottle"
 }
 Wall {
@@ -2024,7 +2013,6 @@ Solid {
   rotation 0 0 1 -1.5708
   children [
     Shape {
-      castShadows FALSE
       appearance PBRAppearance {
         baseColorMap ImageTexture {
           url [
@@ -2039,6 +2027,7 @@ Solid {
           "meshes/vanity_white.obj"
         ]
       }
+      castShadows FALSE
     }
   ]
   name "vanity"
@@ -2913,122 +2902,482 @@ DEF NIGHTLAMP_R Solid {
   }
 }
 DEF PLATE_A Plate {
-  translation -6.5159 2.0139 0.741
-  rotation 0 0 1 1.1005
+  translation -6.5159 2.0139 0.7399852849999997
+  rotation 3.876267220154867e-18 -5.011063911507722e-19 1 1.1005
   name "plate_a"
 }
 DEF FORK_A Fork {
-  translation -6.654 2.0841 0.742
-  rotation 0 0 1 1.1005
+  translation -6.654004410138183 2.0840909666654097 0.7411604317346994
+  rotation 0.0035163492419241775 -0.005732053985825032 0.9999773891669314 1.100526513966014
   name "fork_a"
 }
 DEF KNIFE_A Knife {
-  translation -6.3822 1.9459 0.748
-  rotation 0 0 1 1.1005
+  translation -6.382210233053289 1.9458792318627989 0.7458518568964556
+  rotation 0.004976480608691064 -0.008129606864601768 0.9999545710345938 1.100552045492069
   name "knife_a"
 }
 DEF SPOON_A Spoon {
-  translation -6.351 1.9301 0.742
-  rotation 0 0 1 1.1005
+  translation -6.351048793209648 1.9300042143401408 0.7425235924516138
+  rotation 0.017001161053086102 -0.027714219817646317 0.9994713015103265 1.100965919254979
   name "spoon_a"
 }
 DEF WINEGLASS_A Wineglass {
-  translation -6.3142 2.0796 0.741
+  translation -6.3142 2.0796 0.7395901899999998
+  rotation -0.8168092323273812 0.5758050758256771 -0.03565378855241261 2.2755516246706356e-16
   name "wineglass_a"
 }
 DEF PLATE_B Plate {
-  translation -6.0949 2.2887 0.741
-  rotation 0 0 1 -3.0853
+  translation -6.0949 2.2887 0.7399852849999997
+  rotation -1.4666046279019397e-19 -1.5082531899550935e-17 1 -3.0852999999999997
   name "plate_b"
 }
 DEF FORK_B Fork {
-  translation -6.0862 2.134 0.742
-  rotation 0 0 1 -3.0853
+  translation -6.0861899553070575 2.1340005444165033 0.7411604317346994
+  rotation 0.0035164069934858827 9.899863727280776e-05 0.9999938125214207 -3.0853011708245837
   name "fork_b"
 }
 DEF KNIFE_B Knife {
-  translation -6.1034 2.4385 0.748
-  rotation 0 0 1 -3.0853
+  translation -6.1033768510938895 2.43850127556184 0.7458518568964556
+  rotation 0.004984542674154374 0.0001355628380232152 0.9999875679012448 -3.085302414155166
   name "knife_b"
 }
 DEF SPOON_B Spoon {
-  translation -6.1053 2.4734 0.742
-  rotation 0 0 1 -3.0853
+  translation -6.105192760543288 2.4734060554131823 0.7425235924516138
+  rotation 0.017007691975570827 0.00047883596728569375 0.9998552440877533 -3.0853075031014625
   name "spoon_b"
 }
 DEF WINEGLASS_B Wineglass {
-  translation -6.2531 2.4301 0.741
+  translation -6.2531 2.4301 0.7395901899999998
+  rotation -0.8168092323273812 0.5758050758256771 -0.03565378855241261 2.2755516246706356e-16
   name "wineglass_b"
 }
 DEF BOTTLE_WATER WaterBottle {
-  translation -6.6698 2.3651 0.741
+  translation -6.6698 2.3651 0.7379509499999998
+  rotation -0.03912697412054522 -0.9967381024394172 0.07058494911551547 1.4320570633622148e-16
   name "bottle_water"
 }
 DEF BOTTLE_BEER BeerBottle {
-  translation -6.6436 2.5503 0.741
+  translation -6.6436 2.5503 0.7404803799999999
+  rotation -0.9312668060761807 0.364325270737637 0.003038585627702125 1.418594507305683e-16
   name "bottle_beer"
 }
 DEF GLASS_0 Glass {
-  translation -6.5899 2.2287 0.741
+  translation -6.5899 2.2287 0.7389916614999997
+  rotation -0.7630566234423478 0.6402681320497748 0.08832501628788547 8.70116915828173e-17
   name "glass_0"
 }
 DEF DISH_SERVING Plate {
-  translation -6.4115 2.5812 0.741
+  translation -6.4115 2.5812 0.7399852849999997
+  rotation -0.39003308855351204 0.9204944844322217 0.0237506623753189 4.2248723341663924e-17
   name "dish_serving"
-  radius 0.14
   height 0.03
+  radius 0.14
 }
 DEF CUP_A Solid {
   translation -6.1751 2.0045 0.741
   rotation 0 0 1 0.5
-  name "cup_a"
   children [
-    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
-    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
-    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
-    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
-    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
-    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose {
+      translation 0 0 0.005
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.07
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.04
+            top FALSE
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.075
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.23 0.12 0.06
+            roughness 0.1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.037
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.05 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.031
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
   ]
-  boundingObject Group { children [
-    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
-    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
-  ] }
+  name "cup_a"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.005
+        children [
+          Cylinder {
+            height 0.01
+            radius 0.07
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.05
+        children [
+          Cylinder {
+            height 0.08
+            radius 0.04
+          }
+        ]
+      }
+    ]
+  }
 }
 DEF CUP_B Solid {
   translation -6.3845 2.2724 0.741
-  rotation 0 0 1 2.0
-  name "cup_b"
+  rotation 0 0 1 2
   children [
-    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
-    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
-    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
-    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
-    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
-    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose {
+      translation 0 0 0.005
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.07
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.04
+            top FALSE
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.075
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.23 0.12 0.06
+            roughness 0.1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.037
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.05 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.031
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
   ]
-  boundingObject Group { children [
-    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
-    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
-  ] }
+  name "cup_b"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.005
+        children [
+          Cylinder {
+            height 0.01
+            radius 0.07
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.05
+        children [
+          Cylinder {
+            height 0.08
+            radius 0.04
+          }
+        ]
+      }
+    ]
+  }
 }
 DEF CHARGER_0 Solid {
   translation -0.22 4.95 0
-  name "charging_station"
   children [
-    Pose { translation -0.06 0 0.175 children [ Shape { appearance PBRAppearance { baseColor 0.18 0.19 0.21 roughness 0.4 metalness 0 } geometry Box { size 0.12 0.6 0.35 } } ] }
-    Pose { translation -0.121 0 0.2 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.86 0.88 roughness 0.3 metalness 0 } geometry Box { size 0.002 0.5 0.24 } } ] }
-    Pose { translation -0.127 0.12 0.12 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.55 0.3 roughness 0.2 metalness 1 } geometry Box { size 0.012 0.06 0.03 } } ] }
-    Pose { translation -0.127 -0.12 0.12 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.55 0.3 roughness 0.2 metalness 1 } geometry Box { size 0.012 0.06 0.03 } } ] }
-    Pose { translation -0.123 0 0.29 children [ Shape { appearance PBRAppearance { baseColor 0.1 1 0.2 metalness 0 emissiveColor 0.1 1 0.2 emissiveIntensity 4 } geometry Box { size 0.004 0.1 0.015 } } ] }
-    Pose { translation -0.345 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.31 0.33 roughness 0.8 metalness 0 } geometry Box { size 0.45 0.6 0.01 } } ] }
-    Pose { translation -0.345 0 0.0105 children [ Shape { appearance PBRAppearance { baseColor 1 0.8 0.05 roughness 0.6 metalness 0 } geometry Box { size 0.43 0.03 0.001 } } ] }
-    Pose { translation -0.345 0.285 0.0105 children [ Shape { appearance PBRAppearance { baseColor 1 0.8 0.05 roughness 0.6 metalness 0 } geometry Box { size 0.43 0.02 0.001 } } ] }
-    Pose { translation -0.345 -0.285 0.0105 children [ Shape { appearance PBRAppearance { baseColor 1 0.8 0.05 roughness 0.6 metalness 0 } geometry Box { size 0.43 0.02 0.001 } } ] }
-    Pose { translation -0.015 0 0.725 children [ Shape { appearance PBRAppearance { baseColor 0.18 0.19 0.21 roughness 0.4 metalness 0 } geometry Box { size 0.03 0.3 0.75 } } ] }
+    Pose {
+      translation -0.06 0 0.175
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.18 0.19 0.21
+            roughness 0.4
+            metalness 0
+          }
+          geometry Box {
+            size 0.12 0.6 0.35
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.121 0 0.2
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.3
+            metalness 0
+          }
+          geometry Box {
+            size 0.002 0.5 0.24
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.127 0.12 0.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.55 0.3
+            roughness 0.2
+          }
+          geometry Box {
+            size 0.012 0.06 0.03
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.127 -0.12 0.12
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.55 0.3
+            roughness 0.2
+          }
+          geometry Box {
+            size 0.012 0.06 0.03
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.123 0 0.29
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 1 0.2
+            metalness 0
+            emissiveColor 0.1 1 0.2
+            emissiveIntensity 4
+          }
+          geometry Box {
+            size 0.004 0.1 0.015
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.345 0 0.005
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.3 0.31 0.33
+            roughness 0.8
+            metalness 0
+          }
+          geometry Box {
+            size 0.45 0.6 0.01
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.345 0 0.0105
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.8 0.05
+            roughness 0.6
+            metalness 0
+          }
+          geometry Box {
+            size 0.43 0.03 0.001
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.345 0.285 0.0105
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.8 0.05
+            roughness 0.6
+            metalness 0
+          }
+          geometry Box {
+            size 0.43 0.02 0.001
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.345 -0.285 0.0105
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1 0.8 0.05
+            roughness 0.6
+            metalness 0
+          }
+          geometry Box {
+            size 0.43 0.02 0.001
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.015 0 0.725
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.18 0.19 0.21
+            roughness 0.4
+            metalness 0
+          }
+          geometry Box {
+            size 0.03 0.3 0.75
+          }
+        }
+      ]
+    }
     DEF CHARGER_0_TAG Shape {
-      # AprilTag tag36h11 id 0. Quad 0.20 m; black square 0.15 m (edge-to-edge of the black border), centred 0.85 m above the floor,
-      # facing -x (into the room). u runs to the viewer's right (-y) so the image is not mirrored.
       appearance PBRAppearance {
         baseColorMap ImageTexture {
           url [
@@ -3042,12 +3391,18 @@ DEF CHARGER_0 Solid {
       geometry IndexedFaceSet {
         coord Coordinate {
           point [
-            -0.0315 0.1 0.75, -0.0315 -0.1 0.75, -0.0315 -0.1 0.95, -0.0315 0.1 0.95
+            -0.0315 0.1 0.75
+            -0.0315 -0.1 0.75
+            -0.0315 -0.1 0.95
+            -0.0315 0.1 0.95
           ]
         }
         texCoord TextureCoordinate {
           point [
-            0 0, 1 0, 1 1, 0 1
+            0 0
+            1 0
+            1 1
+            0 1
           ]
         }
         coordIndex [
@@ -3059,10 +3414,25 @@ DEF CHARGER_0 Solid {
       }
     }
   ]
+  name "charging_station"
   boundingObject Group {
     children [
-      Pose { translation -0.06 0 0.175 children [ Box { size 0.12 0.6 0.35 } ] }
-      Pose { translation -0.015 0 0.725 children [ Box { size 0.03 0.3 0.75 } ] }
+      Pose {
+        translation -0.06 0 0.175
+        children [
+          Box {
+            size 0.12 0.6 0.35
+          }
+        ]
+      }
+      Pose {
+        translation -0.015 0 0.725
+        children [
+          Box {
+            size 0.03 0.3 0.75
+          }
+        ]
+      }
     ]
   }
 }
@@ -3074,170 +3444,730 @@ DEF KEYBOARD_0 Keyboard {
 DEF CUP_STUDIO Solid {
   translation -0.8 5.8 0.74
   rotation 0 0 1 3.6
-  name "cup_studio"
   children [
-    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
-    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
-    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
-    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
-    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
-    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose {
+      translation 0 0 0.005
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.07
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.04
+            top FALSE
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.075
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.23 0.12 0.06
+            roughness 0.1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.037
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.05 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.031
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
   ]
-  boundingObject Group { children [
-    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
-    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
-  ] }
+  name "cup_studio"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.005
+        children [
+          Cylinder {
+            height 0.01
+            radius 0.07
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.05
+        children [
+          Cylinder {
+            height 0.08
+            radius 0.04
+          }
+        ]
+      }
+    ]
+  }
 }
 DEF CT_PLATE_0 Plate {
-  translation -8.18 5.55 0.761
+  translation -8.179999997327252 5.549999984197691 0.7599895011096508
+  rotation 0.02966346898061185 0.9995599423483355 -1.614399110082282e-05 0.00017942827234266408
   name "ct_plate_0"
 }
 DEF CT_PLATE_1 Plate {
-  translation -8.18 5.55 0.773
+  translation -8.179998490224683 5.549999629623125 0.7709747860379561
+  rotation 0.029375388428779462 0.999568450123847 -8.465735739019445e-06 0.00017942325923955008
   name "ct_plate_1"
 }
 DEF CT_CUP_0 Solid {
   translation -8.26 5.95 0.76
   rotation 0 0 1 2.4
-  name "ct_cup_0"
   children [
-    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
-    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
-    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
-    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
-    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
-    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose {
+      translation 0 0 0.005
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.07
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.04
+            top FALSE
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.075
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.23 0.12 0.06
+            roughness 0.1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.037
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.05 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.031
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
   ]
-  boundingObject Group { children [
-    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
-    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
-  ] }
+  name "ct_cup_0"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.005
+        children [
+          Cylinder {
+            height 0.01
+            radius 0.07
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.05
+        children [
+          Cylinder {
+            height 0.08
+            radius 0.04
+          }
+        ]
+      }
+    ]
+  }
 }
 DEF CT_CUP_1 Solid {
   translation -8.1 6.08 0.76
   rotation 0 0 1 0.9
-  name "ct_cup_1"
   children [
-    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
-    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
-    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
-    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
-    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
-    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose {
+      translation 0 0 0.005
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.07
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.04
+            top FALSE
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.075
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.23 0.12 0.06
+            roughness 0.1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.037
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.05 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.031
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
   ]
-  boundingObject Group { children [
-    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
-    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
-  ] }
+  name "ct_cup_1"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.005
+        children [
+          Cylinder {
+            height 0.01
+            radius 0.07
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.05
+        children [
+          Cylinder {
+            height 0.08
+            radius 0.04
+          }
+        ]
+      }
+    ]
+  }
 }
 DEF CT_GLASS_0 Glass {
-  translation -8.28 6.35 0.761
+  translation -8.28 6.35 0.7589916376581418
+  rotation 0.4294959414163234 -0.8913433325390114 -0.14505274849224734 2.0140586458676494e-16
   name "ct_glass_0"
 }
 DEF CT_GLASS_1 Glass {
-  translation -8.16 6.42 0.761
+  translation -8.159999999997588 6.419999897508821 0.7589935842797271
+  rotation -0.9999999983991343 -5.65837023587399e-05 -1.2686675407175412e-07 2.4454179090899347e-05
   name "ct_glass_1"
 }
 DEF CT_FORK_0 Fork {
-  translation -8.05 5.3 0.762
-  rotation 0 0 1 1.5708
+  translation -8.050000002625806 5.29998994560145 0.7611604078928415
+  rotation 0.003516385270680605 -0.003516372683060456 0.9999876350024444 1.5708122715798103
   name "ct_fork_0"
 }
 DEF CT_KNIFE_0 Knife {
-  translation -8.01 5.3 0.767
-  rotation 0 0 1 1.5708
+  translation -8.01000005439218 5.299941033854435 0.7658518330545978
+  rotation 0.004979584062194972 -0.004989090911437042 0.9999751560486115 1.5708248805837786
   name "ct_knife_0"
 }
 DEF CT_BOTTLE_WATER WaterBottle {
-  translation -7.76 6.85 0.881
+  translation -7.76 6.85 0.8779509261581416
+  rotation 0.8807759830381072 -0.45762326435329864 -0.12171530563526804 1.0555933482178081e-16
   name "ct_bottle_water"
 }
 DEF CT_BOTTLE_BEER_0 BeerBottle {
-  translation -7.62 6.88 0.881
+  translation -7.620000120708451 6.880000025668991 0.8804914564469521
+  rotation -0.020428773732804526 -0.9997912038074749 -0.00046259374629579244 0.0003293671021014121
   name "ct_bottle_beer_0"
 }
 DEF CT_BOTTLE_BEER_1 BeerBottle {
-  translation -7.54 6.8 0.881
+  translation -7.54 6.8 0.8804803561581418
+  rotation 0.9290824565667652 -0.2671128154906198 0.25584474335139085 2.1958153981246057e-17
   name "ct_bottle_beer_1"
 }
 DEF CT_WINEGLASS_0 Wineglass {
-  translation -7.3 6.62 0.881
+  translation -7.3 6.62 0.8795901661581419
+  rotation -0.9670169357949057 -0.24267334824997458 0.07738147023013672 1.6877366657068323e-16
   name "ct_wineglass_0"
 }
 DEF CT_WINEGLASS_1 Wineglass {
-  translation -7.17 6.7 0.881
+  translation -7.17 6.7 0.8795901661581419
+  rotation -0.7596026913319186 -0.6249217686491844 -0.1802124701281282 4.7744897575835695e-17
   name "ct_wineglass_1"
 }
 DEF CT_FORK_1 Fork {
-  translation -6.98 6.6 0.882
-  rotation 0 0 1 1.5708
+  translation -6.980000002625803 6.5999899456014495 0.8811604078928414
+  rotation 0.003516385270680625 -0.0035163726830604327 0.9999876350024444 1.57081227157981
   name "ct_fork_1"
 }
 DEF CT_KNIFE_1 Knife {
-  translation -6.94 6.6 0.887
-  rotation 0 0 1 1.5708
+  translation -6.940000054392186 6.599941033854435 0.8858518330545978
+  rotation 0.004979584062195014 -0.004989090911437 0.9999751560486115 1.5708248805837786
   name "ct_knife_1"
 }
 DEF CT_SPOON_0 Spoon {
-  translation -6.9 6.6 0.882
-  rotation 0 0 1 1.5708
+  translation -6.89999999960463 6.599892595621603 0.8825235686097559
+  rotation 0.01700523464012668 -0.017005172175829964 0.9997107812333048 1.5710892606352866
   name "ct_spoon_0"
 }
 DEF CT_CUP_2 Solid {
   translation -6.7 6.76 0.88
   rotation 0 0 1 3.6
-  name "ct_cup_2"
   children [
-    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
-    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
-    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
-    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
-    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
-    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose {
+      translation 0 0 0.005
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.07
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.04
+            top FALSE
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.075
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.23 0.12 0.06
+            roughness 0.1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.037
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.05 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.031
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
   ]
-  boundingObject Group { children [
-    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
-    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
-  ] }
+  name "ct_cup_2"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.005
+        children [
+          Cylinder {
+            height 0.01
+            radius 0.07
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.05
+        children [
+          Cylinder {
+            height 0.08
+            radius 0.04
+          }
+        ]
+      }
+    ]
+  }
 }
 DEF CT_BOTTLE_BEER_2 BeerBottle {
-  translation -6.3 5.12 0.901
+  translation -6.3 5.12 0.9004803561581196
+  rotation 0.720988682016208 -0.6667838762770764 0.18861225501395087 7.068543720817181e-17
   name "ct_bottle_beer_2"
 }
 DEF CT_GLASS_2 Glass {
-  translation -6.16 5.22 0.901
+  translation -6.16 5.22 0.8989916376581196
+  rotation -0.36809812563315714 0.9189207888325093 -0.14173338970332816 2.37061244268528e-16
   name "ct_glass_2"
 }
 DEF CT_GLASS_3 Glass {
-  translation -6.32 5.36 0.901
+  translation -6.32 5.36 0.8989916376581196
+  rotation -0.36809812563315714 0.9189207888325093 -0.14173338970332816 2.37061244268528e-16
   name "ct_glass_3"
 }
 DEF CT_CUP_3 Solid {
   translation -6.22 5.75 0.9
   rotation 0 0 1 1.2
-  name "ct_cup_3"
   children [
-    Pose { translation 0 0 0.005 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.01 radius 0.07 subdivision 32 } } ] }
-    Pose { translation 0 0 0.05 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Cylinder { height 0.08 radius 0.04 subdivision 32 top FALSE } } ] }
-    Pose { translation 0 0 0.075 children [ Shape { appearance PBRAppearance { baseColor 0.23 0.12 0.06 roughness 0.1 metalness 0 } geometry Cylinder { height 0.002 radius 0.037 subdivision 32 } } ] }
-    Pose { translation 0.05 0 0.055 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.05 } } ] }
-    Pose { translation 0.044 0 0.079 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
-    Pose { translation 0.044 0 0.031 children [ Shape { appearance PBRAppearance { baseColor 0.97 0.96 0.93 roughness 0.2 metalness 0 } geometry Box { size 0.012 0.008 0.008 } } ] }
+    Pose {
+      translation 0 0 0.005
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.01
+            radius 0.07
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.08
+            radius 0.04
+            top FALSE
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.075
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.23 0.12 0.06
+            roughness 0.1
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.002
+            radius 0.037
+            subdivision 32
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.05 0 0.055
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.05
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.079
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.044 0 0.031
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.97 0.96 0.93
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.012 0.008 0.008
+          }
+        }
+      ]
+    }
   ]
-  boundingObject Group { children [
-    Pose { translation 0 0 0.005 children [ Cylinder { height 0.01 radius 0.07 } ] }
-    Pose { translation 0 0 0.05 children [ Cylinder { height 0.08 radius 0.04 } ] }
-  ] }
+  name "ct_cup_3"
+  boundingObject Group {
+    children [
+      Pose {
+        translation 0 0 0.005
+        children [
+          Cylinder {
+            height 0.01
+            radius 0.07
+          }
+        ]
+      }
+      Pose {
+        translation 0 0 0.05
+        children [
+          Cylinder {
+            height 0.08
+            radius 0.04
+          }
+        ]
+      }
+    ]
+  }
 }
 DEF CT_SPOON_1 Spoon {
-  translation -6.3 6.1 0.902
+  translation -6.300107404378398 6.1 0.9025235686097338
+  rotation -1.2959183843437914e-15 -1 1.6860898067995205e-16 0.03401702795544844
   name "ct_spoon_1"
 }
 DEF CT_FORK_2 Fork {
-  translation -6.3 6.15 0.902
+  translation -6.300010054398516 6.150000002661514 0.9011604078928193
+  rotation -4.672357360253508e-08 -0.9999999999117237 -1.3287225296501182e-05 0.007032828515731859
   name "ct_fork_2"
 }
 DEF CT_KNIFE_2 Knife {
-  translation -6.3 6.2 0.907
+  translation -6.300058966145364 6.200000054609366 0.9058518330545756
+  rotation -0.0009555084346988267 -0.9999995434950449 3.651426611325322e-06 0.009968863106291794
   name "ct_knife_2"
 }
