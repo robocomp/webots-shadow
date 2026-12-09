@@ -242,7 +242,7 @@ Group {
               }
               geometry Cylinder {
                 height 0.03
-                radius 0.5
+                radius 0.6
                 subdivision 48
               }
             }
@@ -291,7 +291,7 @@ Group {
             children [
               Cylinder {
                 height 0.03
-                radius 0.5
+                radius 0.6
                 subdivision 48
               }
             ]
