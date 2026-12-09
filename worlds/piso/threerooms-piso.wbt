@@ -12,6 +12,11 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/computers/protos/Monitor.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bathroom/protos/Toilet.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bathroom/protos/Bathtube.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/cabinet/protos/Cabinet.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/PaintedWood.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/bedroom/protos/PhotoFrame.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/lights/protos/FloorLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/paintings/protos/PortraitPainting.proto"
 
 WorldInfo {
   basicTimeStep 8
@@ -59,8 +64,8 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation -0.5900552853911296 0.5959854092257489 0.5446431420407395 2.1357315800214653
-  position -4.028175557673262 9.733161073389903 17.742075898597886
+  orientation -0.5962546376801849 0.5844470982518718 0.5503653299308001 2.15215711477193
+  position -2.747505640092294 7.9035170352044375 17.877866912539385
   follow "shadow"
   followType "None"
 }
@@ -230,7 +235,7 @@ Group {
         ]
       }
     }
-    Solid {
+    DEF TABLE_1 Solid {
       translation -1.83401 4.42934 0
       rotation 0 0 1 3.14159
       children [
@@ -279,48 +284,7 @@ Group {
     Desk {
       translation 0.19357 2.36267 0
     }
-    Solid {
-      translation -7.4485 7.85881 -7.10543e-15
-      children [
-        Shape {
-          appearance PBRAppearance {
-            baseColorMap ImageTexture {
-              url [
-                "textures/wooden_table_02/wooden_table_02_diff_2k.jpg"
-              ]
-            }
-            roughnessMap ImageTexture {
-              url [
-                "textures/wooden_table_02/wooden_table_02_rough_2k.jpg"
-              ]
-            }
-            metalness 0
-            normalMap ImageTexture {
-              url [
-                "textures/wooden_table_02/wooden_table_02_nor_gl_2k.jpg"
-              ]
-            }
-            occlusionMap ImageTexture {
-              url [
-                "textures/wooden_table_02/wooden_table_02_ao_2k.jpg"
-              ]
-            }
-          }
-          geometry Mesh {
-            url [
-              "meshes/wooden_table_02_150.obj"
-            ]
-          }
-        }
-      ]
-      name "WoodenTable(1)"
-      boundingObject Mesh {
-        url [
-          "meshes/wooden_table_02_150.obj"
-        ]
-      }
-    }
-    Solid {
+    DEF TABLE_1B Solid {
       translation -1.86893 2.46796 0
       rotation 0 0 1 -5.307179586466759e-06
       children [
@@ -366,7 +330,7 @@ Group {
         ]
       }
     }
-    Solid {
+    DEF TABLE_ROUND Solid {
       translation -6.68445 1.87241 0
       children [
         Pose {
@@ -472,7 +436,7 @@ Group {
       ]
       name "Ceiling"
     }
-    Solid {
+    DEF FRIDGE_0 Solid {
       translation -7.7932 3.95066 -2.83525e-14
       rotation -9.58979e-09 1.27237e-14 -1 -3.1415853071795863
       children [
@@ -709,7 +673,7 @@ Group {
         ]
       }
     }
-    Solid {
+    DEF CABINET_3 Solid {
       translation -7.31334 6.73255 0
       rotation 0 0 1 3.14159
       children [
@@ -755,7 +719,7 @@ Group {
         ]
       }
     }
-    Solid {
+    DEF CABINET_0 Solid {
       translation -8.17593 5.43893 -0.14
       rotation 0 0 1 -3.1415853071795863
       children [
@@ -801,7 +765,7 @@ Group {
         ]
       }
     }
-    Solid {
+    DEF CABINET_1 Solid {
       translation -7.42283 6.66977 -0.02
       rotation 0 0 1 3.14159
       children [
@@ -849,13 +813,13 @@ Group {
       }
     }
     DEF DOOR_0 Door {
-      hidden translation_4 0.574996126960858 -0.3759814190553001 5.810907310888069e-13
-      hidden rotation_4 0 0 -1 1.5707572173678348
-      translation -3.59333 7.22555 0
+      hidden translation_4 0.5750000043280336 -0.3760000207626128 3.079314581100334e-12
+      hidden rotation_4 0 0 -1 1.5707964170351814
+      translation -3.58277 7.22555 0
       rotation 0 0 -1 1.57
       name "Door"
       size 0.1 1 2.1
-      position -1.5708355321553524
+      position -1.5708746938036633
       frameHeight 2.1
       doorAppearance PBRAppearance {
         baseColor 0.532 0.747 0.481
@@ -864,11 +828,13 @@ Group {
       }
     }
     DEF DOOR_1 Door {
+      hidden translation_4 0.51150858964115 -0.21792670178943058 8.935296946788185e-12
+      hidden rotation_4 0 0 -1 1.2178854430437724
       translation -4.76901 9.3796 0
       rotation 0 0 1 -1.5857206
       name "Door(1)"
       size 0.1 1 2.1
-      position 0
+      position -1.2178854430437727
       frameHeight 2.1
       doorAppearance PBRAppearance {
         baseColor 0.532 0.747 0.481
@@ -876,7 +842,7 @@ Group {
         metalness 0
       }
     }
-    Solid {
+    DEF CABINET_2 Solid {
       translation -6.24566 5.91599 -2.22045e-14
       rotation 0 0 1 1.62771e-06
       children [
@@ -987,7 +953,7 @@ Group {
         size 0.35 0.48 0.29
       }
     }
-    Solid {
+    DEF HOOD_0 Solid {
       translation -8.15 5.7 1.6
       children [
         Shape {
@@ -1578,6 +1544,38 @@ Group {
         ]
       }
     }
+    PortraitPainting {
+      translation -8.32371 11.8382 1.925
+    }
+    FloorLight {
+      translation -6.86 13.12 0
+    }
+    DEF CLOSET_0 Cabinet {
+      hidden position_6_0 5.202813585996374e-06
+      hidden translation_7 -3.3649196867279742e-06 -8.753442415354584e-12 0
+      hidden rotation_7 0 0 1 5.202789030627322e-06
+      hidden position_10_0 -1.3615450151078855e-06
+      hidden translation_11 -2.3030533930542765e-07 1.567634910770721e-13 0
+      hidden rotation_11 0 0 -1 1.361480209887104e-06
+      translation -7.38 7.2 0
+      rotation 0 0 1 1.5708
+      rowsHeights [
+        0.24, 0.2, 0.2, 0.4, 0.9, 0
+      ]
+      columnsWidths [
+        1.3, 0.17, 0.17
+      ]
+      primaryAppearance PaintedWood {
+        colorOverride 0 1 0.4
+      }
+      secondaryAppearance PaintedWood {
+        colorOverride 0 0.3 0.4
+      }
+    }
+    PhotoFrame {
+      translation -6.40222 13.1564 0.68
+      rotation 0 0 1 -1.5707953071795862
+    }
     Monitor {
       translation -2.1125 2.08051 0.78
       rotation 0 0 1 0.1
@@ -1599,16 +1597,28 @@ Group {
       rotation 0 0 1 1.0472
       color 1 1 0.1
     }
+    DEF CHAIR_4 Chair {
+      translation -2.17431 12.3466 -9.41469e-14
+      rotation 0 0 1 -3.1415853071795863
+      name "chair(4)"
+      color 1 1 0.1
+    }
     DEF CHAIR_1 Chair {
-      translation -1.44865 2.46618 -0.3
-      rotation 0 0 1 3.14159
+      translation -1.448699951171875 2.466199951171875 -0.3
+      rotation 0 0 1 3.141590653589798
       name "chair(1)"
       color 1 0.3 1
     }
     DEF CHAIR_3 Chair {
-      translation -7.43231 8.513 0.04
-      rotation 0 0 1 -1.5707953071795862
+      translation -7.9723 9.503 0.04
+      rotation 0 0 1 1.38733e-06
       name "chair(3)"
+      color 1 0.3 1
+    }
+    DEF CHAIR_5 Chair {
+      translation 0.583174 7.61401 0.04
+      rotation 0 0 -1 -1.5708053071795867
+      name "chair(5)"
       color 1 0.3 1
     }
     DEF CHAIR_2 Chair {
@@ -1807,12 +1817,12 @@ Solid {
   }
   locked TRUE
 }
-Bed {
+DEF BED_1 Bed {
   translation -5.18246 12.3911 7.49623e-13
   rotation 0 0 1 -1.5707953071795862
   name "bed(1)"
 }
-Solid {
+DEF NIGHTSTAND_L Solid {
   translation -6.3615 13.216 0
   children [
     Shape {
@@ -1853,7 +1863,7 @@ Solid {
     ]
   }
 }
-Solid {
+DEF NIGHTSTAND_R Solid {
   translation -4.0035 13.216 0
   children [
     Shape {
@@ -1961,9 +1971,9 @@ Wall {
   }
 }
 Wall {
-  translation -1.715 9.75 0
+  translation -1.715 9.76 0
   name "Room2WallEastSouth"
-  size 0.2 1 3
+  size 0.2 1.02 3
   appearance PBRAppearance {
     baseColor 0.87 0.89 0.92
     roughness 1
@@ -2015,13 +2025,13 @@ Wall {
   }
 }
 DEF DOOR_2 Door {
-  hidden translation_4 0.5749961269608594 -0.37598141905530086 6.148415110374117e-13
-  hidden rotation_4 0 0 -1 1.5707572179065352
+  hidden translation_4 0.5750000043287793 -0.3760000207620541 9.524603328259218e-12
+  hidden rotation_4 0 0 -1 1.570796486863804
   translation -1.705 10.77 0
   rotation 0 0 1 3.14159
   name "Door(2)"
   size 0.1 1 2.1
-  position -1.570835532155347
+  position -1.5708746938022742
   frameHeight 2.1
   doorAppearance PBRAppearance {
     baseColor 0.532 0.747 0.481
@@ -2135,30 +2145,34 @@ Group {
   ]
 }
 DEF shadow Shadow {
-  hidden position_0_0 4234.8196479094195
-  hidden position_0_1 3965.70850739512
-  hidden position_0_2 -8388.381126136912
-  hidden position2_0_2 3.0980522598985143
-  hidden position3_0_2 934.0428713907281
-  hidden position_0_3 -8271.815397355489
-  hidden position2_0_3 -2.1111625040992874
-  hidden position3_0_3 -482.0553167626894
-  hidden linearVelocity_0 -1.4942837204565896e-14 2.0049584848862113e-14 2.912202035076916e-14
-  hidden angularVelocity_0 -8.463226718724272e-14 1.2636708081349173e-12 8.948072372834471e-15
-  hidden rotation_9 0.023615692514348547 -0.02361577925978989 0.9994421414154101 1.5713580142160481
-  hidden linearVelocity_9 1.192552455949786e-13 1.0436029421906022e-13 2.829508830986918e-14
-  hidden angularVelocity_9 -8.267470391567937e-14 1.258645071348445e-12 5.1272917719775065e-15
-  hidden rotation_10 0.43824223295405135 -0.4382438427106131 -0.7847840974316965 4.472376776158344
-  hidden linearVelocity_10 1.3303095294595797e-13 -8.83929399483117e-14 2.8448387269497164e-14
-  hidden angularVelocity_10 -8.219617133323098e-14 1.2662859635961948e-12 5.126700879860703e-15
-  hidden rotation_11 -0.8775144048984778 0.4695391928072036 -0.09747520512227899 3.409921150950703
-  hidden linearVelocity_11 6.197886659258891e-14 2.284421478637427e-14 2.6243006133149526e-13
-  hidden angularVelocity_11 -6.077836123463258e-13 1.6507029295005642e-12 8.217409653490296e-05
-  hidden rotation_12 0.42365799100581014 -0.5090427701828681 -0.7492592106750993 1.678022116726896
-  hidden linearVelocity_12 5.062026406245646e-14 2.61060580028607e-14 -1.9925936511045275e-13
-  hidden angularVelocity_12 -6.953788128652871e-13 1.3472512251048817e-12 -4.201152582973102e-07
-  translation -3.5269188606165627 10.513928480972515 0.030549833656029493
-  rotation -3.940204808165649e-09 3.6831803258463933e-09 1 1.63812088477954
+  hidden position_0_0 30457.029221888057
+  hidden position_0_1 29638.835676404597
+  hidden position_0_2 -62425.12086665741
+  hidden position2_0_2 4.515384464961667
+  hidden position3_0_2 896.6869797026686
+  hidden position_0_3 -61998.86116446699
+  hidden position2_0_3 -4.740056059885518
+  hidden position3_0_3 402.8939855292558
+  hidden linearVelocity_0 3.236512952788334e-14 2.2090438231214857e-14 2.6193447411060335e-15
+  hidden angularVelocity_0 7.108767096773888e-14 -4.3764242404435816e-14 6.064605095029514e-15
+  hidden translation_9 -0.259 0 0.067
+  hidden rotation_9 0.683891645605511 -0.6838941576844053 -0.2541279169161153 3.6393108440688424
+  hidden linearVelocity_9 6.573623926981024e-15 -1.448541515055424e-14 2.6092921101478726e-15
+  hidden angularVelocity_9 7.252250836337793e-14 -4.307850396175144e-14 -7.801189078760191e-15
+  hidden translation_10 0.259 0 0.067
+  hidden rotation_10 0.44825961448885177 -0.44826126104137654 -0.7733855182688004 4.458190343435048
+  hidden linearVelocity_10 -1.607998103947328e-14 -4.028524888741452e-16 2.4733027521355854e-15
+  hidden angularVelocity_10 6.93823872993986e-14 -4.184275094328104e-14 1.898453122299688e-15
+  hidden translation_11 0 0.18 0.007
+  hidden rotation_11 -0.16498514401379535 0.9858167664529226 -0.030744190265006632 4.73179132116625
+  hidden linearVelocity_11 8.810325870589237e-15 6.7085864256391235e-15 -1.2381207170619745e-14
+  hidden angularVelocity_11 -1.785837006165755e-13 2.3453235864929357e-13 2.622995237912313e-29
+  hidden translation_12 0 -0.18 0.007
+  hidden rotation_12 -0.6413116253799759 0.45186455616904253 -0.6201111368381055 2.2981188220330138
+  hidden linearVelocity_12 6.936699392185493e-15 -3.273650581305582e-15 1.7745804825608503e-14
+  hidden angularVelocity_12 8.7145129874412e-14 1.8465610620870723e-13 1.8523360487452312e-29
+  translation -6.317735730941684 3.6859525084523264 0.030549833655758626
+  rotation 9.758056368958805e-09 -2.731376302908705e-09 1 2.595726179276221
 }
 Solid {
   children [
@@ -2183,19 +2197,19 @@ Solid {
   locked TRUE
 }
 DEF bottle BeerBottle {
-  translation -6.60445 1.8324099999999992 0.7404803800000002
-  rotation -0.9536241937036115 0.28814127842598053 0.08703735318917973 1.0215450310652355e-14
+  translation 0.438 -0.575 -0.009539239999999963
+  rotation -1.2926092519218259e-14 -1.0551868206726093e-14 1 0.0021139330904792644
   name "bottle"
 }
 Wall {
   translation 1.79 10.34 0
   size 0.2 6.5 3
 }
-Bathtube {
+DEF BATHTUB_0 Bathtube {
   translation 1.205 12.51 0
 }
-Toilet {
-  translation -0.874478 12.8652 0
+DEF TOILET_1 Toilet {
+  translation -0.54448 12.8652 0
   rotation 0 0 1 -1.5707953071795862
 }
 Solid {
@@ -2203,6 +2217,7 @@ Solid {
   rotation 0 0 1 -1.5708
   children [
     Shape {
+      castShadows FALSE
       appearance PBRAppearance {
         baseColorMap ImageTexture {
           url [
@@ -2257,6 +2272,6 @@ Solid {
   ]
   name "mirror"
   boundingObject Box {
-    size 0.02 0.94 0.84
+    size 0.04 1.5 0.84
   }
 }
