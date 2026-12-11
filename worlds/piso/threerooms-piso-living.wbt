@@ -1506,7 +1506,7 @@ Group {
       color 1 0.3 1
     }
     DEF CHAIR_2 Chair {
-      translation -5.71614 2.33259 -0.3
+      translation -5.71614 2.33259 0
       rotation 0 0 1 -2.8797953071795863
       name "chair(2)"
       color 1 0.3 1
