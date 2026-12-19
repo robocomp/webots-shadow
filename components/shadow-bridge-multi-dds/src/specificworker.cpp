@@ -21,6 +21,7 @@
 #include <algorithm>         // std::clamp, for the drone's stick normalisation and flight limits
 #include <charconv>          // the base config is parsed locale-independently -- see read_flat_config
 #include <fstream>
+#include <future>
 #include <locale>
 #include <limits>
 #include <map>
@@ -572,8 +573,11 @@ void SpecificWorker::compute_backend()
     if (sim_s * 1000.0 + 1e-6 >= next_fullpose_publish_ms)
     {
         next_fullpose_publish_ms = sim_s * 1000.0 + fullpose_publish_period_ms;
+        // FullPose heading convention = the Webots path's: atan2(R01, R00) - pi/2 (i.e. -yaw - pi/2).
+        // Publishing plain +yaw here mirrored every heading change for the consumers (robot_concept).
+        const double fullpose_heading = std::atan2(rotation(0,1), rotation(0,0)) - M_PI_2;
         publish_fullpose(sim_s * 1000.0, wall_timestamp, sim_state.pose.position.data(),
-                         yaw, velocity_local, rot);
+                         fullpose_heading, velocity_local, rot);
     }
     if (sim_s * 1000.0 + 1e-6 >= next_backend_lidar_ms_)
     {
@@ -2451,6 +2455,18 @@ void SpecificWorker::Webots2Robocomp_setDoorAngle(std::string DEF, float angle)
 void SpecificWorker::Webots2Robocomp_setObjectPose(std::string DEF, RoboCompWebots2Robocomp::ObjectPose pose)
 {
     last_read.store(std::chrono::high_resolution_clock::now());
+    if (simulator_backend_)
+    {   // Non-Webots backend: same units as Webots (mm, quaternion x,y,z,w), applied on the compute thread.
+        post_webots_task([this, DEF, pose]
+        {
+            shadow_dds::Pose p;
+            p.position = {pose.position.x / 1000.0, pose.position.y / 1000.0, pose.position.z / 1000.0};
+            p.quaternion = {pose.orientation.x, pose.orientation.y, pose.orientation.z, pose.orientation.w};
+            if (not simulator_backend_->set_object(DEF, p))
+                std::cout << "[ setObjectPose ] backend cannot move " << DEF << std::endl;
+        });
+        return;
+    }
     post_webots_task([this, DEF = std::move(DEF), pose]
     {
         if (!robot) return;
@@ -2562,6 +2578,29 @@ void SpecificWorker::update_object_poses()
 RoboCompWebots2Robocomp::ObjectPose SpecificWorker::Webots2Robocomp_getObjectPose(std::string DEF)
 {
     last_read.store(std::chrono::high_resolution_clock::now());
+    if (simulator_backend_)
+    {   // Non-Webots backend: read on the compute thread (the backend's data is not shared), wait at most 1 s.
+        auto done = std::make_shared<std::promise<RoboCompWebots2Robocomp::ObjectPose>>();
+        auto result = done->get_future();
+        post_webots_task([this, DEF, done]
+        {
+            RoboCompWebots2Robocomp::ObjectPose out{};
+            if (const auto o = simulator_backend_->object(DEF))
+            {
+                out.position = {static_cast<float>(o->pose.position[0] * 1000.0), static_cast<float>(o->pose.position[1] * 1000.0),
+                                static_cast<float>(o->pose.position[2] * 1000.0)};
+                out.orientation = {static_cast<float>(o->pose.quaternion[0]), static_cast<float>(o->pose.quaternion[1]),
+                                   static_cast<float>(o->pose.quaternion[2]), static_cast<float>(o->pose.quaternion[3])};
+            }
+            else
+                std::cout << "Backend has no object with DEF:" << DEF << std::endl;
+            done->set_value(out);
+        });
+        if (result.wait_for(std::chrono::seconds(1)) == std::future_status::ready)
+            return result.get();
+        std::cout << "Timed out resolving object with DEF:" << DEF << std::endl;
+        return {};
+    }
 
     std::unique_lock<std::mutex> lock(object_poses_mutex);
     TrackedObject &tracked = object_poses[DEF];   // registers the DEF on first use

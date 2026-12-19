@@ -380,7 +380,7 @@ HistoryDepth = 2           # images + LiDAR, as zed_camera / ricoh_omni_dds / li
 SharedMemoryOnly = true
 DataSharing = true
 ImuHistoryDepth = 8        # as imu_dds ran
-ImuDataSharing = false     # a ~100-byte sample gains nothing from zero-copy
+ImuDataSharing = true
 ZedRGBTopic   = "rc/zed/rgb"
 ZedDepthTopic = "rc/zed/depth"
 RicohTopic    = "rc/ricoh/rgb"
@@ -389,7 +389,7 @@ ImuTopic      = "rc/imu/data"
 # FullPose ([FullPose].PublishPeriod) is the mean of these samples over its window.
 OdomTopic     = "rc/odom/data"
 OdomHistoryDepth = 8
-OdomDataSharing = false
+OdomDataSharing = true
 EnableLidar = true
 # body<-sensor mounts for the self-filter: the DSR model is the single source of geometry. No fallback
 # numbers on purpose: if this cannot be read the filter is DISABLED loudly, not run on a stale mount.
@@ -422,9 +422,7 @@ Ref = "geometry: webots-shadow/protos/Shadow.proto Lidar 'helios' (worlds/piso/p
 RangeSigmaFloorM = 0.02
 
 [Lidar.bpearl]
-# Use the shared-memory transport without the shared writer history. A stalled
-# reader can otherwise delay this cloud by a second for every subscriber.
-DataSharing = false
+DataSharing = true
 Topic = "rc/lidar3d/bpearl"
 FootprintRadius = 0.0
 SkirtRadius = 0.75

@@ -55,5 +55,4 @@ python3 tools/combine_mujoco_scene.py models/shadow.xml models/scenarios/threero
 
 The renderer selects up to eight lights per camera rig. Power is scaled for
 fixed-function OpenGL. Some fixtures, decorations, wall panels and collision
-shapes remain simplified. Bpearl uses shared-memory DDS transport with
-DataSharing disabled to avoid writer-history stalls observed during testing.
+shapes remain simplified.

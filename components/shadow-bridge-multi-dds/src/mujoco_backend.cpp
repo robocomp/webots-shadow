@@ -278,8 +278,53 @@ std::optional<BackendLidarScan> MujocoBackend::read_lidar(std::string_view name)
     return std::nullopt;
 #endif
 }
-std::optional<ObjectState> MujocoBackend::object(std::string_view) const { return std::nullopt; }
-bool MujocoBackend::set_object(std::string_view, const Pose&) { return false; }
+// A body's world pose by name (the Webots DEF maps to the MuJoCo body name, e.g. "shadow").
+std::optional<ObjectState> MujocoBackend::object(std::string_view id) const
+{
+#ifdef SHADOW_BRIDGE_WITH_MUJOCO
+    if (not model_ or not data_) return std::nullopt;
+    const std::string name(id);
+    const int b = mj_name2id(model_, mjOBJ_BODY, name.c_str());
+    if (b < 0) return std::nullopt;
+    ObjectState result;
+    result.id = name;
+    result.pose.position = {data_->xpos[3 * b], data_->xpos[3 * b + 1], data_->xpos[3 * b + 2]};
+    // MuJoCo xquat is w,x,y,z; the neutral API uses x,y,z,w.
+    result.pose.quaternion = {data_->xquat[4 * b + 1], data_->xquat[4 * b + 2], data_->xquat[4 * b + 3], data_->xquat[4 * b]};
+    return result;
+#else
+    (void)id;
+    return std::nullopt;
+#endif
+}
+
+// Teleport a body that owns a free joint (the robot): write its qpos, zero its velocity, re-run kinematics.
+bool MujocoBackend::set_object(std::string_view id, const Pose& pose)
+{
+#ifdef SHADOW_BRIDGE_WITH_MUJOCO
+    if (not model_ or not data_) return false;
+    const std::string name(id);
+    const int b = mj_name2id(model_, mjOBJ_BODY, name.c_str());
+    if (b < 0 or model_->body_jntnum[b] == 0) return false;
+    const int j = model_->body_jntadr[b];
+    if (model_->jnt_type[j] != mjJNT_FREE) return false;
+    const int q = model_->jnt_qposadr[j];
+    const int v = model_->jnt_dofadr[j];
+    data_->qpos[q] = pose.position[0];
+    data_->qpos[q + 1] = pose.position[1];
+    data_->qpos[q + 2] = pose.position[2];
+    data_->qpos[q + 3] = pose.quaternion[3];
+    data_->qpos[q + 4] = pose.quaternion[0];
+    data_->qpos[q + 5] = pose.quaternion[1];
+    data_->qpos[q + 6] = pose.quaternion[2];
+    for (int k = 0; k < 6; ++k) data_->qvel[v + k] = 0.0;
+    mj_forward(model_, data_);
+    return true;
+#else
+    (void)id; (void)pose;
+    return false;
+#endif
+}
 std::vector<DoorState> MujocoBackend::doors() const {
     std::vector<DoorState> result;
 #ifdef SHADOW_BRIDGE_WITH_MUJOCO
