@@ -302,9 +302,19 @@ def furnish(world, dest):
                     box((.59,y,z),(.025,.79,h),'.84 .8 .71')
                     box((.61,y,z),(.03,.14,.025),steel)
         elif name=='CHARGER_0':
-            dock=world[match.start():].split('DEF CHARGER_0_TAG')[0]
+            solid=world[match.start():]
+            solid=solid[:solid.find('\nDEF ',1)]
+            dock=solid.split('DEF CHARGER_0_TAG')[0]
+            # Collide only what Webots collides: the parts repeated in the Solid's boundingObject
+            # (dock body + post). The floor plate and its rails are visual in Webots, so the robot
+            # drives onto them there; as collision boxes they wedge the casters on a 1 cm step.
+            bounding=solid.split('boundingObject',1)[1] if 'boundingObject' in solid else ''
+            solid_parts={tuple(field(pose,'translation',[])) for pose in bounding.split('Pose {')[1:]}
             for pose in dock.split('Pose {')[1:]:
-                box(field(pose,'translation',[]),field(pose,'size',[]),fmt(field(pose,'baseColor',[1,1,1])))
+                t,d=field(pose,'translation',[]),field(pose,'size',[])
+                c=fmt(field(pose,'baseColor',[1,1,1]))
+                if tuple(t) in solid_parts: box(t,d,c)
+                else: geom('box',t,[x/2 for x in d],c,visual=True)
             panel('tag_face',-.0315,.85,.2,.2,'dock_tag')
         elif name=='TV_0':
             box((0,0,.02),(.28,.5,.04),dark)

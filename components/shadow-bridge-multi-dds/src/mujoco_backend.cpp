@@ -56,12 +56,19 @@ bool MujocoBackend::initialize(const ConfigLoader& config)
     left_actuator_ = actuator(config.get<std::string>("MuJoCo.LeftWheelActuator"));
     right_actuator_ = actuator(config.get<std::string>("MuJoCo.RightWheelActuator"));
     robot_body_ = body(config.get<std::string>("MuJoCo.RobotBody"));
+    // Static visual geometry (world-body meshes and visual-only boxes: the furniture, the dock plate) is
+    // hidden from mj_ray, but the Webots LiDAR renders visual geometry, so the static Embree scene gets it.
+    std::vector<int> static_visual;
     for (int i = 0; i < model_->ngeom; ++i) {
         int b = model_->geom_bodyid[i];
         while (b > 0 && b != robot_body_) b = model_->body_parentid[b];
-        if (b == robot_body_ || model_->geom_type[i] == mjGEOM_MESH ||
-            (model_->geom_group[i]==2 && !model_->geom_contype[i] && !model_->geom_conaffinity[i]))
+        const bool visual = model_->geom_type[i] == mjGEOM_MESH or
+            (model_->geom_group[i]==2 && !model_->geom_contype[i] && !model_->geom_conaffinity[i]);
+        if (b == robot_body_ || visual) {
             model_->geom_group[i] = 5;
+            if (b != robot_body_ and model_->geom_bodyid[i] == 0)
+                static_visual.push_back(i);
+        }
     }
     bool accelerate = false;
     try { accelerate = config.get<bool>("MuJoCo.StaticLidar"); } catch (...) {}
@@ -85,6 +92,33 @@ bool MujocoBackend::initialize(const ConfigLoader& config)
             else { accelerate=false; break; }
         }
         if (accelerate && floors==1) {
+            int meshes = 0, boxes = 0, faces = 0;
+            for (const int i : static_visual) {
+                const auto* p=data_->geom_xpos+3*i;
+                const auto* r=data_->geom_xmat+9*i;
+                if (model_->geom_type[i]==mjGEOM_BOX) {
+                    scene->box(p,r,model_->geom_size+3*i);
+                    ++boxes;
+                } else if (model_->geom_type[i]==mjGEOM_MESH and model_->geom_dataid[i] >= 0) {
+                    const int m = model_->geom_dataid[i];
+                    const float* vert = model_->mesh_vert + 3*model_->mesh_vertadr[m];
+                    const int* face = model_->mesh_face + 3*model_->mesh_faceadr[m];
+                    for (int f=0; f<model_->mesh_facenum[m]; ++f) {
+                        std::array<std::array<float,3>,3> tri{};
+                        for (int k=0; k<3; ++k) {
+                            const float* v = vert + 3*face[3*f+k];
+                            for (int a=0; a<3; ++a)
+                                tri[k][a] = static_cast<float>(p[a] + r[3*a]*v[0] + r[3*a+1]*v[1] + r[3*a+2]*v[2]);
+                        }
+                        scene->triangle(tri);
+                    }
+                    faces += model_->mesh_facenum[m];
+                    ++meshes;
+                } else if (model_->geom_type[i]==mjGEOM_CYLINDER || model_->geom_type[i]==mjGEOM_CAPSULE)
+                    scan_primitives_.push_back(i);
+            }
+            std::fprintf(stderr,"[MuJoCo] LiDAR sees %d static visual meshes (%d triangles) + %d visual boxes\n",
+                         meshes, faces, boxes);
             scene->commit();
             static_lidar_=std::move(scene);
             std::fprintf(stderr,"[MuJoCo] static Embree LiDAR active\n");
