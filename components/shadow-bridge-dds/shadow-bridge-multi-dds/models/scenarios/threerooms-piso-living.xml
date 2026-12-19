@@ -1,0 +1,34 @@
+<mujoco model="threerooms-piso-living-export">
+  <!-- Generated from Webots boundingObject boxes. Review the manifest before use. -->
+  <compiler coordinate="local" autolimits="true"/>
+  <option gravity="0 0 -9.81"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="30 30 0.1"/>
+    <geom name="Heater" type="box" pos="-6.77985 0.173777 0" size="0.75065 0.058 0.4"/>
+    <geom name="Heater(2)" type="box" pos="-1.86985 0.173777 0" size="0.75065 0.058 0.4"/>
+    <geom name="Whiteboard" type="box" pos="-1.65 7.166 1.4" size="1.04 0.015 0.54"/>
+    <geom name="Poster" type="box" pos="-0.090218 4 1.5" size="1.51 0.61 0.006"/>
+    <geom name="Microwave" type="box" pos="-8.225 4.9 0.905" size="0.175 0.24 0.145"/>
+    <geom name="KitchenHood" type="box" pos="-8.15 5.7 1.6" size="0.08 0.2375 0.275"/>
+    <geom name="BookshelfCubes" type="box" pos="-8.3 -1.51 0" size="0.2 0.009 0.2"/>
+    <geom name="Pillar" type="box" pos="-8.31 1.07 1.5" size="0.125 0.2 1.5"/>
+    <geom name="Pillar(1)" type="box" pos="-0.310883 1.08 1.5" size="0.125 0.2 1.5"/>
+    <geom name="GlassBay" type="box" pos="-3.725 0.8 1.5" size="0.495 0.01 1.5"/>
+    <geom name="vanity" type="box" pos="1.4365 9.709 0" size="0.6055 0.2485 0.43"/>
+    <geom name="mirror" type="box" pos="1.68 9.709 1.45" size="0.01 0.47 0.42"/>
+    <geom name="living_tv" type="box" pos="-0.55 2 0.45" size="0.14 0.25 0.01"/>
+    <geom name="bathroom_sink" type="box" pos="1.4 9.709 0.86" size="0.17 0.25 0.01"/>
+    <geom name="bathroom_faucet" type="box" pos="1.62 9.709 0.86" size="0.0075 0.04 0.0075"/>
+    <geom name="towel_bar_sink" type="box" pos="1.69 10.75 1" size="0.006 0.165 0.2"/>
+    <geom name="towel_bar_bathtub" type="box" pos="0.25 13.48 1.25" size="0.006 0.24 0.275"/>
+    <geom name="toilet_paper_holder" type="box" pos="-1.05 13.48 0.72" size="0.03 0.01 0.03"/>
+    <geom name="cup_a" type="box" pos="-6.1751 2.0045 0.741" size="0.006 0.004 0.025"/>
+    <geom name="cup_b" type="box" pos="-6.3845 2.2724 0.741" size="0.006 0.004 0.025"/>
+    <geom name="charging_station" type="box" pos="-0.22 4.95 0" size="0.06 0.3 0.175"/>
+    <geom name="cup_studio" type="box" pos="-0.8 5.8 0.74" size="0.006 0.004 0.025"/>
+    <geom name="ct_cup_0" type="box" pos="-8.26 5.95 0.76" size="0.006 0.004 0.025"/>
+    <geom name="ct_cup_1" type="box" pos="-8.1 6.08 0.76" size="0.006 0.004 0.025"/>
+    <geom name="ct_cup_2" type="box" pos="-6.7 6.76 0.88" size="0.006 0.004 0.025"/>
+    <geom name="ct_cup_3" type="box" pos="-6.22 5.75 0.9" size="0.006 0.004 0.025"/>
+  </worldbody>
+</mujoco>

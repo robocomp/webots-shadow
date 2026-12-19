@@ -1,0 +1,8 @@
+/bin/
+/build/
+/third_party/
+/models/molmospaces/
+/models/scenarios/previews/
+/MUJOCO_LOG.TXT
+/*.ppm
+__pycache__/

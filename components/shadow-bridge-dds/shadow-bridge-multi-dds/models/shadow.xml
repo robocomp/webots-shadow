@@ -1,0 +1,70 @@
+<mujoco model="robocomp-shadow">
+  <compiler angle="radian" coordinate="local" meshdir="assets" autolimits="true"/>
+  <option timestep="0.008" integrator="implicit" gravity="0 0 -9.81"/>
+  <size njmax="2000" nconmax="500"/>
+
+  <default>
+    <joint damping="0.5" armature="0.01"/>
+    <geom friction="0.8 0.1 0.1" condim="3" solref="0.01 1"/>
+    <motor ctrllimited="true" ctrlrange="-30 30"/>
+  </default>
+
+  <asset>
+    <mesh name="shadow_body" file="shadow.obj" scale="1 1 1"/>
+    <material name="body_material" rgba="0.87 0.87 0.85 1"/>
+    <material name="wheel_material" rgba="0.12 0.12 0.12 1"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="20 20 0.1" material="body_material"/>
+    <light name="room_key" pos="-4 4 8" dir="0 0 -1" directional="true" diffuse="1 0.95 0.85" specular="0.25 0.25 0.25"/>
+    <light name="room_fill" pos="5 -3 5" dir="0 0 -1" directional="true" diffuse="0.55 0.65 0.85" specular="0.1 0.1 0.1"/>
+    <body name="shadow" pos="0 0 0.033">
+      <freejoint name="shadow_free"/>
+      <inertial pos="0 0 -0.045" mass="50" diaginertia="0.418086 0.166204 0.55459"/>
+      <geom name="shadow_chassis" type="mesh" mesh="shadow_body" material="body_material" contype="0" conaffinity="0"/>
+      <geom name="shadow_collision" type="box" pos="0 0 0.38" size="0.22 0.23 0.38" contype="1" conaffinity="1" rgba="0 0 0 0"/>
+
+      <!-- Webots-compatible drive-wheel placement: x = +/-0.259 m, radius = 0.1 m. -->
+      <body name="wheel_left_body" pos="-0.259 0 0.067">
+        <joint name="wheel_left_joint" type="hinge" axis="-1 0 0" damping="0.02"/>
+        <geom name="wheel_left_geom" type="cylinder" size="0.1 0.025" euler="0 1.57079632679 0" material="wheel_material"/>
+      </body>
+      <body name="wheel_right_body" pos="0.259 0 0.067">
+        <joint name="wheel_right_joint" type="hinge" axis="-1 0 0" damping="0.02"/>
+        <geom name="wheel_right_geom" type="cylinder" size="0.1 0.025" euler="0 1.57079632679 0" material="wheel_material"/>
+      </body>
+
+      <body name="caster_front_body" pos="0 0.18 0.007">
+        <geom name="caster_front" type="sphere" size="0.04" mass="0.2" priority="1" friction="0.005 0.0001 0.0001"/>
+      </body>
+      <body name="caster_back_body" pos="0 -0.18 0.007">
+        <geom name="caster_back" type="sphere" size="0.04" mass="0.2" priority="1" friction="0.005 0.0001 0.0001"/>
+      </body>
+
+      <!-- Sensor sites retain the Webots Shadow extrinsics. -->
+      <site name="helios" pos="0 -0.155 1.075" quat="0 0 1 0"/>
+      <site name="bpearl" pos="0 0.14 0.67" quat="0 0 1 0"/>
+      <site name="zed" pos="0 -0.075 0.945" quat="0.707388 0 0 0.706825"/>
+      <site name="zed-ranger" pos="0 -0.075 0.945" quat="0.707388 0 0 0.706825"/>
+      <site name="camera_360_1" pos="0.0115 -0.17 1.275" quat="0.707107 0 0 -0.707107"/>
+      <site name="camera_360_2" pos="-0.0115 -0.17 1.275" quat="0.707107 0 0 0.707107"/>
+      <site name="accelerometer_site" pos="0 0 0.5"/>
+      <site name="gyro_site" pos="0 0 0.5"/>
+
+      <camera name="zed_camera" pos="0 -0.075 0.945" quat="0.707388 0 0 0.706825"/>
+      <camera name="camera_360_1_camera" pos="0.0115 -0.17 1.275" quat="0.707107 0 0 -0.707107" fovy="180"/>
+      <camera name="camera_360_2_camera" pos="-0.0115 -0.17 1.275" quat="0.707107 0 0 0.707107" fovy="180"/>
+    </body>
+  </worldbody>
+
+  <sensor>
+    <accelerometer name="accelerometer" site="accelerometer_site"/>
+    <gyro name="gyro" site="gyro_site"/>
+  </sensor>
+
+  <actuator>
+    <velocity name="wheel_left" joint="wheel_left_joint" kv="8" ctrlrange="-30 30"/>
+    <velocity name="wheel_right" joint="wheel_right_joint" kv="8" ctrlrange="-30 30"/>
+  </actuator>
+</mujoco>
