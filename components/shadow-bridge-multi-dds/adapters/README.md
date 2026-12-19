@@ -26,6 +26,14 @@ tools/start_bridge.py --simulator habitat --check
 
 For normal use, run `tools/start_bridge.py --simulator habitat`. It starts the adapter, waits for its socket, then starts the bridge with a temporary copy of etc/config.toml. The same launcher accepts `webots` and `mujoco`. Their normal simulator prerequisites apply. The selected engine never overwrites the saved configuration.
 
+To inspect the exported apartment interactively in the native `habitat-viewer` (which otherwise spawns at `(0, 0, 0)` on the south-east exterior corner wall without the separate door GLBs or room lighting):
+
+```bash
+python3 tools/view_habitat.py
+```
+
+This builds a derived spawn-centered bundle in `.runtime/scene/viewer` with the three doors at their pivots (`COM: [0, 0, 0]`), balanced room lighting, and a navmesh, leaving `.runtime/scene/apartment.stage_config.json` unchanged for `habitat_adapter.py`. Pass `--unlit` for flat plaster colors.
+
 Optional container path on a host with Docker GPU support:
 
 ```bash

@@ -194,6 +194,28 @@ def export(source, graph, out, usd):
         np.concatenate(triangles).astype("<f4").tofile(out / (name + ".tri"))
         render[name] = scene
         glb = scene.copy()
+        # Habitat multiplies vertex-only surfaces by a brown fallback material.
+        # Use explicit matte paint for the Webots plaster and trim.
+        for i, g in enumerate(group.findall("geom")):
+            paint = {
+                "wall_material": [229, 227, 225, 255],
+                "trim_material": [240, 239, 237, 255],
+            }.get(g.get("material"))
+            if g.get("name") == "ceiling":
+                paint = [245, 244, 241, 255]
+            part = glb.geometry.get(f"part_{i}")
+            if part is None or part.visual.kind == "texture":
+                continue
+            if paint is None:
+                paint = part.visual.face_colors[0].tolist()
+            part.visual = tm.visual.TextureVisuals(
+                material=tm.visual.material.PBRMaterial(
+                    baseColorFactor=paint,
+                    metallicFactor=0,
+                    roughnessFactor=1,
+                    doubleSided=True,
+                )
+            )
         glb.apply_transform(RX)
         glb.export(out / (name + ".glb"))
     (out / "apartment.stage_config.json").write_text(
