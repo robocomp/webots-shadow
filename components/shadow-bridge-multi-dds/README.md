@@ -8,6 +8,98 @@ Select the simulator with `tools/start_bridge.py --simulator webots`, `mujoco`, 
 See [remote backend setup and limitations](adapters/README.md) for Habitat and the Isaac preview.
 The host owns the RoboComp endpoints and DDS publishers. Webots keeps its native supervisor loop.
 
+## Installing the simulators
+
+Run everything below from this folder
+(`~/robocomp/components/webots-shadow/components/shadow-bridge-multi-dds`). Webots needs nothing
+new. MuJoCo and Habitat are installed locally, under `third_party/` and `.runtime/`, which are both
+gitignored, so a fresh clone has to repeat these steps.
+
+### Common host dependencies
+
+The bridge itself (every backend) needs Embree 4, Assimp and TinyXML2 besides the usual RoboComp,
+Qt 6 and Fast DDS stack:
+
+```bash
+sudo apt install libembree-dev libassimp-dev libtinyxml2-dev
+```
+
+### MuJoCo (2.2.2, Ubuntu packages)
+
+Option A, system-wide:
+
+```bash
+sudo apt install libmujoco-dev
+```
+
+Option B, no root (what this workstation uses). Extract the Ubuntu packages into `third_party/mujoco`;
+CMake looks there first and embeds the runtime path, so nothing has to be added to `LD_LIBRARY_PATH`:
+
+```bash
+mkdir -p third_party/mujoco /tmp/mujoco-debs && cd /tmp/mujoco-debs
+apt-get download libmujoco-dev libmujoco2.2.2 liblodepng0
+for d in *.deb; do dpkg-deb -x "$d" ~/robocomp/components/webots-shadow/components/shadow-bridge-multi-dds/third_party/mujoco; done
+cd -
+sudo apt install libccd2 libqhull-r8.0   # remaining runtime deps of libmujoco2.2.2, if not already present
+```
+
+Build the MuJoCo-enabled bridge (it also serves Webots, Habitat and Isaac) and the checks:
+
+```bash
+cmake -B build-mujoco -DSHADOW_BRIDGE_WITH_MUJOCO=ON
+cmake --build build-mujoco -j8 --target shadow_bridge_dds scene_smoke check_remote check_threerooms
+tools/start_bridge.py --simulator mujoco --check      # offline ThreeRooms smoke test, no Ice/DDS
+tools/start_bridge.py --simulator mujoco              # the live bridge
+```
+
+`-j8`, not more: the large translation units can exhaust memory on a 62 GB machine.
+
+### Habitat-Sim (0.3.3, headless, in a local micromamba env)
+
+1. Get micromamba into `.runtime/bin` (a single static binary, no root):
+
+   ```bash
+   mkdir -p .runtime/bin
+   curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj -C .runtime bin/micromamba
+   ```
+
+2. Create the Habitat environment in `.runtime/habitat` (start_bridge.py runs the adapter with
+   `.runtime/habitat/bin/python`, so the path matters):
+
+   ```bash
+   .runtime/bin/micromamba create -y -p "$PWD/.runtime/habitat" -c aihabitat -c conda-forge \
+       python=3.9 habitat-sim=0.3.3 headless withbullet 'numpy<2'
+   ```
+
+3. Export the apartment for the remote backends (host Python 3 with NumPy, Pillow and trimesh 4;
+   `pip install --user numpy pillow 'trimesh>=4'` if missing). It reads the assembled ThreeRooms MJCF
+   and the Shadow graph from the sibling `active_inference` checkout, and writes `.runtime/scene/`.
+   Re-run it after changing the world or the mount graph; bridge and adapter compare scene digests.
+
+   ```bash
+   python3 tools/export_remote_scene.py
+   ```
+
+4. Check, then run:
+
+   ```bash
+   tools/start_bridge.py --simulator habitat --check     # adapter + offline sensor check
+   tools/start_bridge.py --simulator habitat             # starts the adapter, then the bridge
+   ```
+
+   `python3 tools/view_habitat.py` opens the exported apartment in the native Habitat viewer.
+
+Habitat is a planar kinematic Shadow (no wheel slip or contact dynamics); the robot can be
+teleported and its ground-truth pose read through `setObjectPose`/`getObjectPose("shadow")`, as on
+Webots and MuJoCo, so the tour scripts work unchanged. The ZED, panorama and LiDAR rates match
+the other backends because the bridge advances simulated time by elapsed wall time. See
+[adapters/README.md](adapters/README.md) for the protocol, the Docker path and the Isaac Sim preview.
+
+### Selecting the simulator from the launcher
+
+`active_inference/utils/sub_shadow_dds.toml` starts this bridge; set `[general] simulator =
+"webots" | "mujoco" | "habitat"` there. Webots is autostarted only for `"webots"`.
+
 ## MuJoCo Shadow model
 
 `models/shadow.xml` is the first MuJoCo representation of the Webots Shadow robot. It preserves the
