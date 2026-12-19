@@ -572,7 +572,11 @@ void SpecificWorker::compute_backend()
     publish_odom_step(sim_s, wall_timestamp, 1.0, velocity_local, rot);
     if (sim_s * 1000.0 + 1e-6 >= next_fullpose_publish_ms)
     {
-        next_fullpose_publish_ms = sim_s * 1000.0 + fullpose_publish_period_ms;
+        // Anchored schedule (next += period): restarting it from sim_now added each tick's overshoot to
+        // every period once steps stopped being exact divisors of it. Resync only after a real stall.
+        next_fullpose_publish_ms += fullpose_publish_period_ms;
+        if (next_fullpose_publish_ms <= sim_s * 1000.0)
+            next_fullpose_publish_ms = sim_s * 1000.0 + fullpose_publish_period_ms;
         // FullPose heading convention = the Webots path's: atan2(R01, R00) - pi/2 (i.e. -yaw - pi/2).
         // Publishing plain +yaw here mirrored every heading change for the consumers (robot_concept).
         const double fullpose_heading = std::atan2(rotation(0,1), rotation(0,0)) - M_PI_2;
@@ -581,14 +585,34 @@ void SpecificWorker::compute_backend()
     }
     if (sim_s * 1000.0 + 1e-6 >= next_backend_lidar_ms_)
     {
-        next_backend_lidar_ms_ = sim_s * 1000.0 + lidar_period_;
+        // Anchored, as FullPose above: was sim_now + period, which ran LiDAR at ~16 Hz instead of 20.8.
+        next_backend_lidar_ms_ += lidar_period_;
+        if (next_backend_lidar_ms_ <= sim_s * 1000.0)
+            next_backend_lidar_ms_ = sim_s * 1000.0 + lidar_period_;
         if (const auto scan = simulator_backend_->read_lidar("helios"))
             media_plane_.submit_lidar("helios", *scan, wall_timestamp);
         if (const auto scan = simulator_backend_->read_lidar("bpearl"))
             media_plane_.submit_lidar("bpearl", *scan, wall_timestamp);
     }
     apply_pending_speed_command();
-    if (not simulator_backend_->step(getPeriod("Compute")))
+    // Advance simulated time by the WALL time elapsed since the previous step, not a fixed Period.Compute.
+    // A tick that also renders the cameras (remote backends: a synchronous capture + 12 MB frame copy) or
+    // casts the LiDARs overruns the 8 ms timer, and a repeating QTimer does not catch up: with fixed 8 ms
+    // steps every overrun was simulated time lost for good, so Habitat ran at ~0.79x real time and every
+    // stream (LiDAR 15-16 Hz of 20.8, cameras 24.6 of 31.25, IMU 98 of 125) and the data-driven
+    // controller slowed with it. Stepping by elapsed time keeps the sim clock on the wall clock, so the
+    // sim-time sensor schedules above publish at their nominal wall rates whatever a tick costs.
+    // The remainder below 1 ms is carried, so no drift; a stall longer than 100 ms (the remote step's
+    // limit, also a sane bound on one physics step) is truncated rather than replayed.
+    const auto now_tp = std::chrono::steady_clock::now();
+    double step_ms = getPeriod("Compute");
+    if (last_backend_step_tp_)
+        step_ms = std::chrono::duration<double, std::milli>(now_tp - *last_backend_step_tp_).count()
+                  + backend_step_carry_ms_;
+    last_backend_step_tp_ = now_tp;
+    const int step_int = std::clamp(static_cast<int>(step_ms), 1, 100);
+    backend_step_carry_ms_ = std::clamp(step_ms - step_int, 0.0, 1.0);
+    if (not simulator_backend_->step(step_int))
         std::cerr << "[Simulator] step failed\n";
 }
 

@@ -6,6 +6,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <cmath>
 #include <cstring>
 #include <sys/mman.h>
 #include <sys/socket.h>
@@ -235,8 +236,27 @@ struct Remote final : SimulatorBackend {
             }
         return false;
     }
-    std::optional<ObjectState> object(std::string_view) const override { return {}; }
-    bool set_object(std::string_view, const Pose &) override { return false; }
+    // The robot is the only movable body here: "shadow" reads the planar drive pose (GT) and teleports it.
+    std::optional<ObjectState> object(std::string_view id) const override {
+        if (id != "shadow")
+            return {};
+        return ObjectState{std::string(id), base.pose};
+    }
+    bool set_object(std::string_view id, const Pose &p) override {
+        if (id != "shadow")
+            return false;
+        const auto &q = p.quaternion;
+        const double yaw = std::atan2(2 * (q[3] * q[2] + q[0] * q[1]), 1 - 2 * (q[1] * q[1] + q[2] * q[2]));
+        if (not std::isfinite(yaw) or not std::isfinite(p.position[0]) or not std::isfinite(p.position[1]))
+            return false;
+        // z stays the spawn height: the drive is planar, a lifted camera would bias every depth.
+        call({{"op", "pose"}, {"pose", QJsonArray{p.position[0], p.position[1], spawn[2], yaw}}});
+        base.pose.position = {p.position[0], p.position[1], spawn[2]};
+        base.pose.quaternion = {0, 0, std::sin(yaw / 2), std::cos(yaw / 2)};
+        base.linear_velocity = base.angular_velocity = {0, 0, 0};
+        imu.rpy[2] = yaw;
+        return true;
+    }
     std::optional<BackendLidarScan> read_lidar(std::string_view name) const override {
         if (name != "helios" && name != "bpearl")
             return {};

@@ -66,6 +66,7 @@
 #include <map>
 #include <string>
 #include <deque>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -283,6 +284,10 @@ private:
     enum LoopPhase { PhaseWait, PhasePose, PhaseImu, PhaseLidar, PhaseCameras, PhaseOther, PhasePost, PhaseCount };
     std::array<double, PhaseCount> loop_phase_ms_{};
     std::chrono::steady_clock::time_point loop_end_tp_{};
+    // compute_backend(): wall instant of the previous backend step and the sub-millisecond remainder
+    // carried to the next one, so simulated time advances by elapsed wall time (see compute_backend).
+    std::optional<std::chrono::steady_clock::time_point> last_backend_step_tp_;
+    double backend_step_carry_ms_ = 0.0;
 
 
 	/**

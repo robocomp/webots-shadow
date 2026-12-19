@@ -94,6 +94,10 @@ def session(conn, renderer, spec, identity):
                 state = Drive(spec)
             elif op == "step":
                 result = state.step(req["ms"] * 0.001, *req["speed"])
+            elif op == "pose":
+                # Teleport (tour starts): planar pose x, y, z, yaw; the drive comes to rest.
+                state.pose = [float(v) for v in req["pose"]]
+                state.v = 0.0
             elif op == "door":
                 state.door(req["index"], req["angle"])
             elif op == "capture":
