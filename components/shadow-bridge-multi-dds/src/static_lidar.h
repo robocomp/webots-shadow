@@ -47,6 +47,11 @@ public:
             }
         }
     }
+    void triangle(const std::array<Vertex,3>& v) {
+        unsigned i=vertices.size();
+        vertices.insert(vertices.end(),v.begin(),v.end());
+        triangles.push_back({i,i+1,i+2});
+    }
     void commit() {
         device=rtcNewDevice(nullptr);
         if (!device) throw std::runtime_error("LiDAR Embree device failed");
@@ -74,13 +79,13 @@ public:
             throw std::runtime_error("LiDAR Embree scene build failed");
     }
     // ThreeRooms has one infinite ground plane at z=0.
-    float range(const Vertex& p, const Vertex& d, float limit) const {
+    float range(const Vertex& p, const Vertex& d, float limit, bool floor=true) const {
         RTCRayHit hit{};
         auto& ray=hit.ray;
         ray.org_x=p[0]; ray.org_y=p[1]; ray.org_z=p[2];
         ray.dir_x=d[0]; ray.dir_y=d[1]; ray.dir_z=d[2];
         ray.mask=~0u;
-        float ground=d[2]<0 && p[2]>=0 ? -p[2]/d[2] : INFINITY;
+        float ground=floor && d[2]<0 && p[2]>=0 ? -p[2]/d[2] : INFINITY;
         ray.tfar=std::min(limit,ground);
         hit.hit.geomID=RTC_INVALID_GEOMETRY_ID;
         rtcIntersect1(scene,&hit,nullptr);

@@ -38,7 +38,7 @@ def indexed_faces(proto, scale):
 
 
 def furnish(world, dest):
-    source = Path(__file__).resolve().parents[4]/'worlds/piso'
+    source = Path(__file__).resolve().parents[3]/'worlds/piso'
     dest.mkdir(exist_ok=True)
     assets, geoms = [], []
     def field(block,key,default):

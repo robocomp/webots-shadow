@@ -4,10 +4,9 @@ This is a separate working copy of `shadow-bridge-dds`. The original Webots comp
 modified. The public RoboComp and DDS contracts remain the same; simulator-specific code is being
 moved behind `SimulatorBackend`.
 
-The backend boundary is intentionally future-proof: `webots`, `mujoco`, and a later `isaac`
-implementation are selected by backend name, while the worker, RoboComp servants, DDS topics and
-media descriptors remain shared. An ISAAC backend should implement `SimulatorBackend` and register
-it in `src/simulator_backend.cpp`; it must not add another RoboComp server.
+Select the simulator with `tools/start_bridge.py --simulator webots`, `mujoco`, `habitat` or `isaac`.
+See [remote backend setup and limitations](adapters/README.md) for Habitat and the Isaac preview.
+The host owns the RoboComp endpoints and DDS publishers. Webots keeps its native supervisor loop.
 
 ## MuJoCo Shadow model
 
@@ -58,9 +57,8 @@ LeftWheelActuator = "wheel_left"
 RightWheelActuator = "wheel_right"
 ```
 
-The next integration step is to make `SpecificWorker` consume `SimulatorBackend` frames and make
-`MediaPlane` consume neutral `ImageFrame`/`LidarScan` values. That preserves the existing DDS topics
-and generated RoboComp servants while removing Webots types from the common path.
+The common worker consumes backend frames and publishes the same camera and LiDAR topics.
+See [ThreeRooms checks](tools/THREEROOMS.md) for door commands and scene regeneration.
 
 ## Scenario conversion
 

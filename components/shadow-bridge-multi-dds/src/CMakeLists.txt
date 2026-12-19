@@ -1,6 +1,6 @@
 # Zero-copy DDS media plane (rc::media) — the shared lib in active_inference/common/media_transport.
 # This component is NOT a DSR agent, so FastDDS is linked standalone.
-set(MEDIA_TRANSPORT_DIR ${CMAKE_CURRENT_LIST_DIR}/../../../../../active_inference/common/media_transport)
+set(MEDIA_TRANSPORT_DIR ${CMAKE_CURRENT_LIST_DIR}/../../../../active_inference/common/media_transport)
 include(${MEDIA_TRANSPORT_DIR}/idl_sources.cmake)   # AI_COMMON_IDL_SOURCES
 
 # Sources set
@@ -8,6 +8,7 @@ LIST(APPEND SOURCES
     ../src/specificworker.cpp
     ../src/mujoco_backend.cpp
     ../src/simulator_backend.cpp
+    ../src/remote_backend.cpp
     ../src/media_plane.cpp
     # LiDAR robot-body self-filter, copied VERBATIM from robocomp-robolab lidar3d_dds (2026-10-10) so
     # the cloud is filtered exactly as the driver filtered it.
@@ -62,6 +63,12 @@ if(SHADOW_BRIDGE_WITH_MUJOCO)
                  PATHS ${MUJOCO_ROOT}/usr/lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu REQUIRED)
     include_directories(${MUJOCO_INCLUDE_DIR})
     set(CMAKE_BUILD_RPATH "${MUJOCO_ROOT}/usr/lib/x86_64-linux-gnu;${CMAKE_BUILD_RPATH}")
+    # The locally extracted MuJoCo links liblodepng transitively. RUNPATH
+    # only resolves direct dependencies, so explicitly link the local library.
+    set(SHADOW_PNG "${MUJOCO_ROOT}/usr/lib/x86_64-linux-gnu/liblodepng.so.0")
+    if(EXISTS "${SHADOW_PNG}" AND MUJOCO_LIBRARY MATCHES "/third_party/mujoco/")
+        link_libraries("-Wl,--push-state,--no-as-needed" "${SHADOW_PNG}" "-Wl,--pop-state")
+    endif()
     add_compile_definitions(SHADOW_BRIDGE_WITH_MUJOCO)
     LIST(APPEND LIBS ${MUJOCO_LIBRARY})
     add_executable(scene_smoke EXCLUDE_FROM_ALL ../tools/mujoco_smoke_test.cpp)
@@ -79,3 +86,7 @@ set(WEBOTS_HOME "/usr/local/webots")
 link_directories(${WEBOTS_HOME}/lib/controller)
 SET (LIBS ${LIBS} -L/usr/local/webots/lib/controller Controller CppController)
 include_directories(${WEBOTS_HOME}/include/controller/c ${WEBOTS_HOME}/include/controller/cpp)
+
+add_executable(check_remote EXCLUDE_FROM_ALL ../tools/check_remote.cpp ../src/remote_backend.cpp
+               $ENV{ROBOCOMP}/classes/ConfigLoader/ConfigLoader.cpp)
+target_link_libraries(check_remote PRIVATE Qt6::Core embree4)

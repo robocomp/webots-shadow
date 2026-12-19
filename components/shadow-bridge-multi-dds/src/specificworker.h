@@ -272,10 +272,10 @@ private:
     // Sensors straight onto the zero-copy DDS media plane, replacing the sim drivers. See media_plane.h.
     shadow_dds::MediaPlane media_plane_;
     std::unique_ptr<shadow_dds::SimulatorBackend> simulator_backend_;
-    bool mujoco_mode_ = false;
-    double next_mujoco_lidar_ms_ = 0.0;
-    void compute_mujoco();
-    void update_mujoco_imu(long wall_timestamp);
+    std::string backend_source_ = "webots-bridge";
+    double next_backend_lidar_ms_ = 0.0;
+    void compute_backend();
+    void update_backend_imu(long wall_timestamp);
     void log_loop(std::chrono::steady_clock::time_point t_step0, double sim_now_ms);
     // Where the time between two robot->step() calls goes, for Debug.LoopLog, in ms. Wait is the gap
     // between one compute() ending and the next starting, i.e. the cyclic QTimer: it is idle time, and

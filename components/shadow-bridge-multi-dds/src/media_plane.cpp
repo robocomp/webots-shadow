@@ -315,7 +315,7 @@ void MediaPlane::stop()
 
 void MediaPlane::init(const ConfigLoader& cfg)
 {
-    require_camera_samples_ = get_or<std::string>(cfg,"Simulator.Backend","webots")=="mujoco";
+    require_camera_samples_ = get_or<std::string>(cfg,"Simulator.Backend","webots")!="webots";
     std::fprintf(stderr, "[MediaPlane] init: begin\n");
     // ── cameras + IMU ──
     zed_rgb_topic_   = get_or<std::string>(cfg, "MediaPlane.ZedRGBTopic",   "rc/zed/rgb");

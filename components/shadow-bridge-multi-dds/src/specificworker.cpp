@@ -238,21 +238,21 @@ void SpecificWorker::initialize()
                   << 1000.0 / lidar_period_ << " Hz)" << std::endl;
 
         // The common worker owns the RoboComp/DDS contract. A backend is selected before any
-        // simulator object is created, so the MuJoCo path never constructs a Webots Supervisor.
+        // simulator object is created, so a backend never constructs a Webots Supervisor.
         simulator_backend_ = shadow_dds::make_simulator_backend(this->configLoader);
         if (simulator_backend_)
         {
             if (not simulator_backend_->initialize(this->configLoader))
-                throw std::runtime_error("MuJoCo backend initialization failed");
-            mujoco_mode_ = true;
-            // MuJoCo exposes wheel state, but the common supervisor-style velocity is already the
+                throw std::runtime_error("Simulator backend initialization failed");
+            backend_source_ = configLoader.get<std::string>("Simulator.Backend") + "-bridge";
+            // The backend exposes wheel state, but the common supervisor-style velocity is already the
             // same physical quantity and keeps the existing FullPose/DDS contract deterministic.
             fullpose_velocity_source_ = VelocitySource::Supervisor;
             media_plane_.init(this->configLoader);
             simulator_backend_->start_cameras(configLoader, [this](const auto& z, const auto& r, auto stamp) {
                 media_plane_.publish_cameras(z,r,stamp);
             });
-            std::cout << "Simulator backend: MuJoCo (model loaded, common RoboComp worker active)\n";
+            std::cout << "Simulator backend: " << backend_source_ << " (common RoboComp worker active)\n";
             return;
         }
 
@@ -410,9 +410,14 @@ void SpecificWorker::log_loop(std::chrono::steady_clock::time_point t_step0, dou
 
 void SpecificWorker::compute()
 {
-    if (mujoco_mode_)
+    if (simulator_backend_)
     {
-        compute_mujoco();
+        try {
+            compute_backend();
+        } catch (const std::exception& e) {
+            std::cerr << "[Simulator] " << e.what() << std::endl;
+            QCoreApplication::exit(1);
+        }
         return;
     }
 
@@ -513,11 +518,11 @@ void SpecificWorker::compute()
     loop_end_tp_ = t_mark;
 }
 
-void SpecificWorker::compute_mujoco()
+void SpecificWorker::compute_backend()
 {
     static std::atomic<bool> announced{false};
     if (not announced.exchange(true))
-        std::fprintf(stderr, "[MuJoCo] compute loop entered\n");
+        std::fprintf(stderr, "[Simulator] compute loop entered\n");
     const long wall_timestamp = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now().time_since_epoch()).count();
     if (not simulator_backend_) return;
@@ -529,7 +534,7 @@ void SpecificWorker::compute_mujoco()
     const double sim_s = simulator_backend_->simulation_time();
     update_sim_wall_rate(sim_s, wall_timestamp);
 
-    // MuJoCo's Shadow uses x=lateral, y=forward in the body frame, matching the Webots bridge's
+    // Shadow uses x=lateral, y=forward in the body frame, matching the Webots bridge's
     // local convention after conversion to RoboComp adv/side fields.
     const Eigen::Quaterniond q(sim_state.pose.quaternion[3], sim_state.pose.quaternion[0],
                                sim_state.pose.quaternion[1], sim_state.pose.quaternion[2]);
@@ -557,7 +562,7 @@ void SpecificWorker::compute_mujoco()
         base_state = state;
     }
 
-    update_mujoco_imu(wall_timestamp);
+    update_backend_imu(wall_timestamp);
     const double camera_tick = acquisition_sim_ms(sim_s*1000.0 + 1e-6, sensor_period);
     if (camera_tick != last_sensor_acq_ms_) {
         last_sensor_acq_ms_ = camera_tick;
@@ -570,9 +575,9 @@ void SpecificWorker::compute_mujoco()
         publish_fullpose(sim_s * 1000.0, wall_timestamp, sim_state.pose.position.data(),
                          yaw, velocity_local, rot);
     }
-    if (sim_s * 1000.0 + 1e-6 >= next_mujoco_lidar_ms_)
+    if (sim_s * 1000.0 + 1e-6 >= next_backend_lidar_ms_)
     {
-        next_mujoco_lidar_ms_ = sim_s * 1000.0 + lidar_period_;
+        next_backend_lidar_ms_ = sim_s * 1000.0 + lidar_period_;
         if (const auto scan = simulator_backend_->read_lidar("helios"))
             media_plane_.submit_lidar("helios", *scan, wall_timestamp);
         if (const auto scan = simulator_backend_->read_lidar("bpearl"))
@@ -580,10 +585,10 @@ void SpecificWorker::compute_mujoco()
     }
     apply_pending_speed_command();
     if (not simulator_backend_->step(getPeriod("Compute")))
-        std::cerr << "[MuJoCo] step failed\n";
+        std::cerr << "[Simulator] step failed\n";
 }
 
-void SpecificWorker::update_mujoco_imu(long wall_timestamp)
+void SpecificWorker::update_backend_imu(long wall_timestamp)
 {
     const auto sample = simulator_backend_->read_imu();
     const long sim_timestamp = static_cast<long>(sample.simulation_time * 1000.0);
@@ -604,7 +609,7 @@ void SpecificWorker::update_mujoco_imu(long wall_timestamp)
     data.gyro = {static_cast<float>(sample.angular_velocity[0]), static_cast<float>(sample.angular_velocity[1]),
                  static_cast<float>(sample.angular_velocity[2]), diag_cov(nominal_gyro_var_),
                  wall_timestamp, sim_timestamp, true};
-    // MuJoCoBackend currently returns the body orientation through the base state; use the latest
+    // The backend returns the body orientation through the base state; use the latest
     // base snapshot so orientation and IMU timestamps describe the same simulation cycle.
     {
         const std::lock_guard<std::mutex> lock(base_state_mutex);
@@ -627,7 +632,7 @@ void SpecificWorker::update_mujoco_imu(long wall_timestamp)
     const bool imu_published = media_plane_.publish_imu(frame);
     static std::atomic<bool> reported_imu_result{false};
     if (not reported_imu_result.exchange(true))
-        std::fprintf(stderr, "[MuJoCo] first IMU publish result: %s\n", imu_published ? "ok" : "FAILED");
+        std::fprintf(stderr, "[Simulator] first IMU publish result: %s\n", imu_published ? "ok" : "FAILED");
     const std::lock_guard<std::mutex> lock(imu_mutex);
     imu_data = data;
 }
@@ -1227,7 +1232,7 @@ void SpecificWorker::publish_fullpose(double sim_now_ms, long timestamp, const d
     // `simTimestamp` is the instant this refers to on the sim clock, which is the one to integrate
     // over -- the velocities above are per SIM second. Velocity is sampled at the publish instant, so
     // there is no acquisition lag to subtract here (unlike the lidars).
-    pose_data.source       = mujoco_mode_ ? "mujoco-bridge" : "webots-bridge";
+    pose_data.source       = backend_source_;
     pose_data.timestamp    = timestamp;
     pose_data.simTimestamp = static_cast<long>(sim_now_ms);
     pose_data.simulated    = true;
@@ -2262,7 +2267,7 @@ void SpecificWorker::apply_pending_speed_command()
         const double step = (tgt * cur >= 0.0 and std::fabs(tgt) > std::fabs(cur)) ? a_up : a_down;
         applied_wheel_speed_[i] = std::clamp(tgt, cur - step, cur + step);
     }
-    if (mujoco_mode_)
+    if (simulator_backend_)
         simulator_backend_->set_wheel_velocity(applied_wheel_speed_[0], applied_wheel_speed_[1]);
     else
         for (int i = 0; i < kDriveWheels; ++i)

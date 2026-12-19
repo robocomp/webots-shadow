@@ -1,5 +1,6 @@
 #include "simulator_backend.h"
 #include "mujoco_backend.h"
+#include "remote_backend.h"
 
 #include <ConfigLoader/ConfigLoader.h>
 #include <stdexcept>
@@ -19,7 +20,11 @@ std::unique_ptr<SimulatorBackend> make_simulator_backend(const ConfigLoader& con
         throw std::runtime_error("Simulator.Backend=mujoco but the bridge was built without MuJoCo");
 #endif
     }
-    return nullptr; // Webots remains the legacy in-process path.
+    if (name=="habitat" || name=="isaac")
+        return remote_backend(name,config.get<std::string>("Remote.Socket"),
+                              config.get<std::string>("Remote.Scene"));
+    if (name=="webots") return nullptr;
+    throw std::invalid_argument("Unknown Simulator.Backend: "+name);
 }
 
 } // namespace shadow_dds

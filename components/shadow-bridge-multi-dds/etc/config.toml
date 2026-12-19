@@ -25,10 +25,13 @@ TopicManager = "IceStorm/TopicManager:default -p 9999"
 FullPoseEstimationPubPrefix = ""
 
 [Simulator]
-# The current worker remains Webots-compatible while the neutral backend migration is completed.
-# Set this to "mujoco" once the MuJoCo backend is selected by the worker.
+# Supported values: webots, mujoco, habitat, isaac. Start remote adapters first.
 Backend = "mujoco"
 Scenario = "models/scenarios/threerooms-piso-living.xml"
+
+[Remote]
+Socket = ".runtime/ipc/bridge.sock"
+Scene = ".runtime/scene"
 
 [MuJoCo]
 StaticLidar = true # static boxes and ground plane, false for reference mj_ray
